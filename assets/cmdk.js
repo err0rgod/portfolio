@@ -2,7 +2,7 @@
 (function () {
   var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   var EMAIL = 'nirbhay.bin@gmail.com';
-  var RESUME = '/assets/resume.pdf?v=83d12e84';
+  var RESUME = '/assets/resume.pdf?v=2faf6287';
 
   function go(href, blank) {
     return function () { if (blank) window.open(href, '_blank', 'noopener'); else location.href = href; };
