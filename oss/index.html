@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open source - Nirbhay Katiyar</title>
+<meta name="description" content="Merged and open pull requests by Nirbhay Katiyar in Meshery, LibrePhotos, Glaze, and Flexget.">
+<link rel="canonical" href="https://nirbhay.me/oss/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open source - Nirbhay Katiyar">
+<meta property="og:description" content="Merged and open pull requests by Nirbhay Katiyar in Meshery, LibrePhotos, Glaze, and Flexget.">
+<meta property="og:url" content="https://nirbhay.me/oss/">
+<meta property="og:image" content="https://nirbhay.me/assets/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=6b807eea">
+<script>
+try {
+  var t = localStorage.getItem('nk-theme');
+  if (t === 'dark')
+    document.documentElement.classList.add('dark');
+} catch (e) {}
+if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('m-js');
+  setTimeout(function () { if (!window.__mOk) document.documentElement.classList.remove('m-js'); }, 2500);
+}
+</script>
+</head>
+<body class="proj">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-md" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="6.5" cy="12" rx="6.5" ry="7"/><ellipse cx="17.4" cy="12" rx="3.2" ry="6.6"/><ellipse cx="22.6" cy="12" rx="1.2" ry="6"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<div class="h-col">
+<header class="p-bar">
+  <a class="p-home" href="../index.html"><img src="../assets/img/avatar.jpg" alt="" width="28" height="28">Nirbhay Katiyar</a>
+  <div class="h-tools">
+    <button class="h-k" id="kOpen" type="button" aria-label="Open command palette"><kbd>Ctrl K</kbd></button>
+    <button class="theme-sw" id="themeSw" type="button" aria-label="Switch color theme"></button>
+  </div>
+</header>
+
+<div class="dhead">
+  <a class="back" href="../index.html">← Home</a>
+  <h1>Open source</h1>
+  <p class="tagline">Merged and open pull requests in the tools and libraries I use.</p>
+</div>
+
+<section id="contributions" class="h-sec p-first">
+  <h2>Meshery</h2>
+  <div class="h-list">
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/24769" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery <span class="h-tag">Merged</span></p>
+      <p>Made <code>mesheryctl perf apply</code> and <code>perf result</code> match performance profile names exactly and case-insensitively, paging through results so a substring match can't run or fetch the wrong profile. Added regression tests.</p>
+      <p class="h-meta">mesheryctl perf · PR #24769 · merged Dec 1, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/24211" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery <span class="h-tag">Merged</span></p>
+      <p>Moved <code>mesheryctl system uninstall</code> argument validation into Cobra's <code>Args</code> stage, so unexpected arguments fail with a structured error before preflight health checks touch Docker or Kubernetes. Added table-driven tests and updated the e2e BATS test.</p>
+      <p class="h-meta">mesheryctl system · PR #24211 · merged Nov 29, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/24484" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery <span class="h-tag">Merged</span></p>
+      <p>Added my introduction to the Meshery newcomers call notes for the week of Nov 26, 2026.</p>
+      <p class="h-meta">community intro · PR #24484 · merged Nov 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/24271" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery <span class="h-tag">Merged</span></p>
+      <p>Replaced Cobra's generic argument error in <code>mesheryctl system start</code> with the structured MeshKit error and usage message its sibling commands already return, and added the table-driven test the command was missing.</p>
+      <p class="h-meta">mesheryctl system · PR #24271 · merged Nov 24, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/25570" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery <span class="h-tag">Open</span></p>
+      <p>Normalized cluster IDs across the GraphQL addon and control-plane paths: blank or duplicate IDs are trimmed and deduped, empty requests skip the database, and unmatched control planes return <code>members: []</code> instead of <code>null</code>. Covered by resolver, model, and DataLoader tests.</p>
+      <p class="h-meta">server GraphQL · PR #25570 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/25265" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery <span class="h-tag">Open</span></p>
+      <p>Added shared <code>Args</code> validation for <code>perf apply</code> and <code>perf result</code>, rejecting missing, blank, and extra profile names before config loading or HTTP requests. Errors link to the right command reference, and padded names trim consistently.</p>
+      <p class="h-meta">mesheryctl perf · PR #25265 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/25085" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery <span class="h-tag">Open</span></p>
+      <p>Taught the Local provider to honor <code>search</code> and <code>order</code> for performance results and test configs, with case-insensitive matching, sanitized column ordering, and HTTP 400 for bad pagination.</p>
+      <p class="h-meta">server local provider · PR #25085 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/24590" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery <span class="h-tag">Open</span></p>
+      <p>Added shared argument validation to <code>adapter deploy</code>, <code>remove</code>, and <code>validate</code>, rejecting extra or unquoted multi-word mesh names before preflight and auth checks.</p>
+      <p class="h-meta">mesheryctl adapter · PR #24590 · open</p>
+    </a>
+  </div>
+</section>
+
+<section class="h-sec">
+  <h2>Other projects</h2>
+  <div class="h-list">
+    <a class="h-row" href="https://github.com/LibrePhotos/librephotos/pull/2558" target="_blank" rel="noopener">
+      <p class="h-rowtitle">LibrePhotos <span class="h-tag">Merged</span></p>
+      <p>Added a "Without Location" view for every photo missing GPS data, with tests across the Django API, the shared API client, and the React frontend.</p>
+      <p class="h-meta">8.1k★ self-hosted photo manager</p>
+    </a>
+    <a class="h-row" href="https://github.com/LibrePhotos/librephotos/pull/2659" target="_blank" rel="noopener">
+      <p class="h-rowtitle">LibrePhotos <span class="h-tag">Merged</span></p>
+      <p>A follow-up the maintainer asked me to take: server-side "select all", so bulk actions cover every matching photo, not just the loaded page.</p>
+      <p class="h-meta">second PR to LibrePhotos</p>
+    </a>
+    <a class="h-row" href="https://github.com/stephenberry/glaze/pull/2998" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Glaze <span class="h-tag">Merged</span></p>
+      <p>Made <code>operator[]</code> on a generic JSON value accept an integer variable, not only a literal, with tests for the lvalue and rvalue forms.</p>
+      <p class="h-meta">3.1k★ C++ JSON &amp; reflection library</p>
+    </a>
+    <a class="h-row" href="https://github.com/Flexget/Flexget/pull/5260" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Flexget <span class="h-tag">Merged</span></p>
+      <p>Paginated Trakt user-data requests so lookups return more than the first 100 items, with a defensive loop guard and a courtesy rate limit added in review.</p>
+      <p class="h-meta">2.0k★ media automation tool</p>
+    </a>
+  </div>
+</section>
+
+<footer class="h-foot">
+  <span>© 2026 Nirbhay Katiyar · Noida</span>
+  <a href="../index.html">Home</a>
+</footer>
+</div>
+
+<script src="../assets/site.js?v=932088d8"></script>
+<script src="../assets/cmdk.js?v=3eea1a7e"></script>
+<script src="../assets/vendor/anime.umd.min.js?v=4.5.0"></script>
+<script src="../assets/motion.js?v=ef8c6bb3"></script>
+<script src="../assets/sign.js?v=d46a797c"></script>
+<script src="../assets/pet.js?v=a736d54f"></script>
+</body>
+</html>

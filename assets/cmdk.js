@@ -2,7 +2,7 @@
 (function () {
   var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   var EMAIL = 'nirbhay.bin@gmail.com';
-  var RESUME = 'assets/resume.pdf?v=73116dfe';
+  var RESUME = '/assets/resume.pdf?v=73116dfe';
 
   function go(href, blank) {
     return function () { if (blank) window.open(href, '_blank', 'noopener'); else location.href = href; };
@@ -11,7 +11,7 @@
     return function () {
       var e = document.getElementById(id);
       if (e && !e.hidden) e.scrollIntoView({ behavior: 'smooth' });
-      else location.href = 'index.html#' + id;
+      else location.href = '/index.html#' + id;
     };
   }
   var items = [
@@ -22,11 +22,12 @@
     { g: 'Go to', t: 'Writing', k: 'blog medium posts articles', run: jump('writing') },
     { g: 'Go to', t: 'GitHub activity', k: 'graph commits', run: jump('activity') },
     { g: 'Go to', t: 'Contact', k: 'email reach', run: jump('contact') },
-    { g: 'Projects', t: 'ZeroDaily', k: 'news app aws', run: go('zerodaily.html') },
-    { g: 'Projects', t: 'Conduit', k: 'browser agents mcp', run: go('conduit.html') },
-    { g: 'Projects', t: 'FlexURL', k: 'url shortener links', run: go('flexurl.html') },
-    { g: 'Projects', t: 'tokenly', k: 'auth python pypi', run: go('tokenly.html') },
-    { g: 'Projects', t: 'All projects', k: 'list', run: go('projects.html') },
+    { g: 'Projects', t: 'ZeroDaily', k: 'news app aws', run: go('/zerodaily.html') },
+    { g: 'Projects', t: 'Conduit', k: 'browser agents mcp', run: go('/conduit.html') },
+    { g: 'Projects', t: 'FlexURL', k: 'url shortener links', run: go('/flexurl.html') },
+    { g: 'Projects', t: 'tokenly', k: 'auth python pypi', run: go('/tokenly.html') },
+    { g: 'Projects', t: 'All projects', k: 'list', run: go('/projects.html') },
+    { g: 'Open source', t: 'All contributions', k: 'pull requests prs oss', run: go('/oss/') },
     { g: 'Actions', t: 'Copy email address', k: 'mail clipboard', run: function () {
         if (navigator.clipboard) navigator.clipboard.writeText(EMAIL).then(function () { toast('Copied ' + EMAIL); });
         else location.href = 'mailto:' + EMAIL;

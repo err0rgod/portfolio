@@ -203,62 +203,18 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
       <p>Made <code>mesheryctl perf apply</code> and <code>perf result</code> match performance profile names exactly and case-insensitively, paging through results so a substring match can't run or fetch the wrong profile. Added regression tests.</p>
       <p class="h-meta">mesheryctl perf · PR #24769 · merged Dec 1, 2026</p>
     </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/24211" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery <span class="h-tag">Merged</span></p>
-      <p>Moved <code>mesheryctl system uninstall</code> argument validation into Cobra's <code>Args</code> stage, so unexpected arguments fail with a structured error before preflight health checks touch Docker or Kubernetes. Added table-driven tests and updated the e2e BATS test.</p>
-      <p class="h-meta">mesheryctl system · PR #24211 · merged Nov 29, 2026</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/24484" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery <span class="h-tag">Merged</span></p>
-      <p>Added my introduction to the Meshery newcomers call notes for the week of Nov 26, 2026.</p>
-      <p class="h-meta">community intro · PR #24484 · merged Nov 27, 2026</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/24271" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery <span class="h-tag">Merged</span></p>
-      <p>Replaced Cobra's generic argument error in <code>mesheryctl system start</code> with the structured MeshKit error and usage message its sibling commands already return, and added the table-driven test the command was missing.</p>
-      <p class="h-meta">mesheryctl system · PR #24271 · merged Nov 24, 2026</p>
-    </a>
     <a class="h-row" href="https://github.com/meshery/meshery/pull/25570" target="_blank" rel="noopener">
       <p class="h-rowtitle">Meshery <span class="h-tag">Open</span></p>
       <p>Normalized cluster IDs across the GraphQL addon and control-plane paths: blank or duplicate IDs are trimmed and deduped, empty requests skip the database, and unmatched control planes return <code>members: []</code> instead of <code>null</code>. Covered by resolver, model, and DataLoader tests.</p>
       <p class="h-meta">server GraphQL · PR #25570 · open</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/25265" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery <span class="h-tag">Open</span></p>
-      <p>Added shared <code>Args</code> validation for <code>perf apply</code> and <code>perf result</code>, rejecting missing, blank, and extra profile names before config loading or HTTP requests. Errors link to the right command reference, and padded names trim consistently.</p>
-      <p class="h-meta">mesheryctl perf · PR #25265 · open</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/25085" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery <span class="h-tag">Open</span></p>
-      <p>Taught the Local provider to honor <code>search</code> and <code>order</code> for performance results and test configs, with case-insensitive matching, sanitized column ordering, and HTTP 400 for bad pagination.</p>
-      <p class="h-meta">server local provider · PR #25085 · open</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/24590" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery <span class="h-tag">Open</span></p>
-      <p>Added shared argument validation to <code>adapter deploy</code>, <code>remove</code>, and <code>validate</code>, rejecting extra or unquoted multi-word mesh names before preflight and auth checks.</p>
-      <p class="h-meta">mesheryctl adapter · PR #24590 · open</p>
     </a>
     <a class="h-row" href="https://github.com/LibrePhotos/librephotos/pull/2558" target="_blank" rel="noopener">
       <p class="h-rowtitle">LibrePhotos <span class="h-tag">Merged</span></p>
       <p>Added a "Without Location" view for every photo missing GPS data, with tests across the Django API, the shared API client, and the React frontend.</p>
       <p class="h-meta">8.1k★ self-hosted photo manager</p>
     </a>
-    <a class="h-row" href="https://github.com/LibrePhotos/librephotos/pull/2659" target="_blank" rel="noopener">
-      <p class="h-rowtitle">LibrePhotos <span class="h-tag">Merged</span></p>
-      <p>A follow-up the maintainer asked me to take: server-side "select all", so bulk actions cover every matching photo, not just the loaded page.</p>
-      <p class="h-meta">second PR to LibrePhotos</p>
-    </a>
-    <a class="h-row" href="https://github.com/stephenberry/glaze/pull/2998" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Glaze <span class="h-tag">Merged</span></p>
-      <p>Made <code>operator[]</code> on a generic JSON value accept an integer variable, not only a literal, with tests for the lvalue and rvalue forms.</p>
-      <p class="h-meta">3.1k★ C++ JSON &amp; reflection library</p>
-    </a>
-    <a class="h-row" href="https://github.com/Flexget/Flexget/pull/5260" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Flexget <span class="h-tag">Merged</span></p>
-      <p>Paginated Trakt user-data requests so lookups return more than the first 100 items, with a defensive loop guard and a courtesy rate limit added in review.</p>
-      <p class="h-meta">2.0k★ media automation tool</p>
-    </a>
   </div>
+  <p class="h-all"><a class="h-btn" href="oss/">All contributions <svg><use href="#i-arrow"/></svg></a></p>
 </section>
 
 <section id="writing" class="h-sec">
@@ -311,7 +267,7 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <script src="assets/site.js?v=932088d8"></script>
 <script src="assets/hero.js?v=73bb0a71"></script>
 <script src="assets/live.js?v=7a112f97"></script>
-<script src="assets/cmdk.js?v=eb5fa84e"></script>
+<script src="assets/cmdk.js?v=3eea1a7e"></script>
 <script src="assets/vendor/anime.umd.min.js?v=4.5.0"></script>
 <script src="assets/motion.js?v=ef8c6bb3"></script>
 <script src="assets/sign.js?v=d46a797c"></script>

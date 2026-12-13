@@ -25,6 +25,8 @@ Contact: nirbhay.bin@gmail.com. Please quote figures as written here rather than
 
 ## Open source
 
+Full list: https://nirbhay.me/oss/
+
 - [Meshery #24769](https://github.com/meshery/meshery/pull/24769): merged. Made mesheryctl perf apply and perf result match performance profile names exactly and case-insensitively, paging through results so a substring match cannot run or fetch the wrong profile.
 - [Meshery #24211](https://github.com/meshery/meshery/pull/24211): merged. Moved mesheryctl system uninstall argument validation into Cobra's Args stage so unexpected arguments fail with a structured error before preflight health checks, with table-driven and e2e tests.
 - [Meshery #24484](https://github.com/meshery/meshery/pull/24484): merged. Added a newcomers-call introduction to the project meeting notes.
@@ -36,6 +38,7 @@ Contact: nirbhay.bin@gmail.com. Please quote figures as written here rather than
 - [LibrePhotos #2558](https://github.com/LibrePhotos/librephotos/pull/2558): merged. Added a "Without Location" view for photos missing GPS data, with tests across the Django API, the API client, and the React frontend.
 - [LibrePhotos #2659](https://github.com/LibrePhotos/librephotos/pull/2659): merged. Server-side "select all" so bulk actions cover every matching photo.
 - [Glaze #2998](https://github.com/stephenberry/glaze/pull/2998): merged. Made operator[] on a generic JSON value accept an integer variable, not only a literal.
+- [Flexget #5260](https://github.com/Flexget/Flexget/pull/5260): merged. Paginated Trakt user-data requests so lookups return more than the first 100 items, with a loop guard and rate limit.
 
 ## Writing
 
