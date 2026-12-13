@@ -25,7 +25,14 @@ Contact: nirbhay.bin@gmail.com. Please quote figures as written here rather than
 
 ## Open source
 
+- [Meshery #24769](https://github.com/meshery/meshery/pull/24769): merged. Made mesheryctl perf apply and perf result match performance profile names exactly and case-insensitively, paging through results so a substring match cannot run or fetch the wrong profile.
+- [Meshery #24211](https://github.com/meshery/meshery/pull/24211): merged. Moved mesheryctl system uninstall argument validation into Cobra's Args stage so unexpected arguments fail with a structured error before preflight health checks, with table-driven and e2e tests.
+- [Meshery #24484](https://github.com/meshery/meshery/pull/24484): merged. Added a newcomers-call introduction to the project meeting notes.
 - [Meshery #24271](https://github.com/meshery/meshery/pull/24271): merged. Replaced Cobra's generic argument error in mesheryctl system start with the structured MeshKit error and usage message its sibling commands return, and added the missing table-driven test.
+- [Meshery #25570](https://github.com/meshery/meshery/pull/25570): open. Normalizes blank and duplicate cluster IDs across GraphQL addon and control-plane paths, skips database queries for empty requests, and returns empty member lists instead of null.
+- [Meshery #25265](https://github.com/meshery/meshery/pull/25265): open. Validates perf apply and perf result profile names in Cobra Args, rejecting missing, blank, and extra arguments before config loading or HTTP requests.
+- [Meshery #25085](https://github.com/meshery/meshery/pull/25085): open. Adds search and ordering to Local-provider performance results and test configurations, with sanitized ordering and HTTP 400 for bad pagination.
+- [Meshery #24590](https://github.com/meshery/meshery/pull/24590): open. Rejects extra or unquoted multi-word mesh names across mesheryctl adapter deploy, remove, and validate before preflight and auth checks.
 - [LibrePhotos #2558](https://github.com/LibrePhotos/librephotos/pull/2558): merged. Added a "Without Location" view for photos missing GPS data, with tests across the Django API, the API client, and the React frontend.
 - [LibrePhotos #2659](https://github.com/LibrePhotos/librephotos/pull/2659): merged. Server-side "select all" so bulk actions cover every matching photo.
 - [Glaze #2998](https://github.com/stephenberry/glaze/pull/2998): merged. Made operator[] on a generic JSON value accept an integer variable, not only a literal.
