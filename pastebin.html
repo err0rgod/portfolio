@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastebin - Nirbhay Katiyar</title>
+<meta name="description" content="Pastebin - a single-binary Go paste service. One SQLite file with WAL, 1 MB caps, per-IP write limits, a nonce CSP, and GitHub Actions deploys to nginx + systemd.">
+<link rel="canonical" href="https://nirbhay.me/pastebin.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pastebin - Nirbhay Katiyar">
+<meta property="og:description" content="Pastebin - a single-binary Go paste service. One SQLite file with WAL, 1 MB caps, per-IP write limits, a nonce CSP, and GitHub Actions deploys to nginx + systemd.">
+<meta property="og:url" content="https://nirbhay.me/pastebin.html">
+<meta property="og:image" content="https://nirbhay.me/assets/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=6b807eea">
+<script>
+try {
+  var t = localStorage.getItem('nk-theme');
+  if (t === 'dark')
+    document.documentElement.classList.add('dark');
+} catch (e) {}
+if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('m-js');
+  setTimeout(function () { if (!window.__mOk) document.documentElement.classList.remove('m-js'); }, 2500);
+}
+</script>
+</head>
+<body class="proj">
+
+<div class="h-col">
+<header class="p-bar">
+  <a class="p-home" href="index.html"><img src="assets/img/avatar.jpg" alt="" width="28" height="28">Nirbhay Katiyar</a>
+  <div class="h-tools">
+    <button class="h-k" id="kOpen" type="button" aria-label="Open command palette"><kbd>Ctrl K</kbd></button>
+    <button class="theme-sw" id="themeSw" type="button" aria-label="Switch color theme"></button>
+  </div>
+</header>
+
+<div class="dhead">
+  <div class="wrap">
+    <a class="back" href="index.html#projects">← Work</a>
+    <h1>Pastebin <span class="g">Text in, short link out</span></h1>
+    <p class="tagline">A small paste service with no accounts. One Go binary, one SQLite file, and the security work a public endpoint actually needs.</p>
+    <div class="dlinks">
+      <a class="btn solid" href="https://paste.nirbhay.me" target="_blank" rel="noopener">paste.nirbhay.me ↗</a>
+      <a class="btn line" href="https://github.com/err0rgod/pastebin" target="_blank" rel="noopener">source repo</a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ NUMBERS ============ -->
+  <div class="dsec">
+    <h2>Numbers</h2>
+    <p class="dsub">Small surface, deliberate limits</p>
+    <div class="statboxes">
+      <div class="sbox"><div class="n">1<em>MB</em></div><div class="l">MAX PASTE<br>413 before insert</div></div>
+      <div class="sbox b"><div class="n">7</div><div class="l">CHARACTER ID<br>nanoid, or your own alias</div></div>
+      <div class="sbox p"><div class="n">0</div><div class="l">ACCOUNTS<br>no signup, cookies, or tracking</div></div>
+      <div class="sbox a"><div class="n">30<em>/min</em></div><div class="l">WRITES PER IP<br>in-memory sliding window</div></div>
+      <div class="sbox"><div class="n">5<em>s</em></div><div class="l">SQLITE BUSY TIMEOUT<br>WAL keeps reads moving</div></div>
+      <div class="sbox b"><div class="n">10<em>s</em></div><div class="l">SHUTDOWN DRAIN<br>SIGTERM finishes in-flight work</div></div>
+      <div class="sbox p"><div class="n">1</div><div class="l">BINARY<br>templates and CSS embedded</div></div>
+      <div class="sbox a"><div class="n">3</div><div class="l">FORMATS<br>HTML, plain text, JSON</div></div>
+    </div>
+  </div>
+
+  <!-- ============ DETAILS ============ -->
+  <div class="dsec">
+    <h2>Details</h2>
+    <p class="dsub">The boring corners are the product</p>
+    <ul class="feat">
+      <li><b>One binary, no moving parts</b> - Go and Gin, with templates and static assets compiled in via <code>embed.FS</code>. The same process serves the HTML page, <code>/raw/:id</code> as <code>text/plain</code>, and JSON for API clients.</li>
+      <li><b>SQLite tuned for a public writer</b> - WAL lets readers continue during a save and a 5s busy timeout makes a second writer wait instead of failing. Unique violations become 409, lock contention becomes 503, and only <code>sql.ErrNoRows</code> becomes a 404.</li>
+      <li><b>IDs you can actually share</b> - a 7-character nanoid by default, or a custom alias of 1–64 characters from <code>[A-Za-z0-9_-]</code>. Reserved routes are rejected, and the browser debounces a live availability check before submit.</li>
+      <li><b>One URL, three readers</b> - <code>Accept: text/html</code> gets the rendered page, everything else gets JSON. <code>/health</code> pings the database and returns 503 when it cannot answer.</li>
+      <li><b>Limits before work</b> - a 1 MB <code>MaxBytesReader</code> returns 413 before anything is inserted, and 30 writes a minute per IP stop one client from filling the disk. Server timeouts are 5s headers, 15s read, 30s write, 1m idle.</li>
+      <li><b>Headers that assume a hostile internet</b> - a per-request-nonce CSP, <code>nosniff</code>, <code>no-referrer</code>, and <code>frame-ancestors 'none'</code>. Paste text is stored unchanged, rejected if it is not valid UTF-8, and escaped by <code>html/template</code> when rendered.</li>
+      <li><b>Proxy trust is explicit</b> - <code>X-Forwarded-Proto</code> and <code>X-Forwarded-For</code> are ignored unless the TCP peer is <code>PASTEBIN_TRUSTED_PROXY</code>. Behind nginx, links come out as <code>https</code> without trusting spoofed headers.</li>
+      <li><b>Shutdown that does not drop writes</b> - SIGINT or SIGTERM stops new connections, waits up to 10s for in-flight requests, then closes the database. systemd runs it with <code>DynamicUser</code>, <code>StateDirectory</code>, and <code>ProtectSystem=strict</code>, restarting on failure.</li>
+      <li><b>Push to deploy</b> - GitHub Actions runs the test suite (gcc for cgo), builds a stripped binary, then copies it and the unit file to the server. nginx terminates TLS and proxies to <code>127.0.0.1:8001</code>; the database lives at <code>/var/lib/pastebin/storage.db</code>.</li>
+    </ul>
+  </div>
+
+  <!-- ============ CODE ============ -->
+  <div class="dsec">
+    <h2>From the code</h2>
+    <p class="dsub">One file, and errors the caller can act on</p>
+    <pre class="code"><span class="c">// WAL so reads continue during a save; a writer waits instead of failing</span>
+db, _ := sql.Open(<span class="s">"sqlite3"</span>, path+<span class="s">"?_journal_mode=WAL&amp;_busy_timeout=5000"</span>)
+
+_, err := db.Exec(<span class="s">`INSERT INTO pastebin (id, paste) VALUES (?, ?)`</span>, id, text)
+<span class="k">switch</span> {
+<span class="k">case</span> errors.Is(err, sqlite3.ErrConstraintUnique):
+    <span class="k">return</span> ErrIDTaken   <span class="c">// 409, the alias is taken</span>
+<span class="k">case</span> errors.Is(err, sqlite3.ErrBusy):
+    <span class="k">return</span> ErrBusy      <span class="c">// 503, still locked after 5s</span>
+}</pre>
+  </div>
+
+  <div class="dsec p-next">
+    <div class="dlinks">
+      <a class="btn line" href="index.html#projects">All work</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="h-foot">
+  <span>© 2026 Nirbhay Katiyar · Noida</span>
+  <a href="index.html">Home</a>
+</footer>
+</div>
+
+<script src="assets/site.js?v=932088d8"></script>
+<script src="assets/cmdk.js?v=577466ad"></script>
+<script src="assets/vendor/anime.umd.min.js?v=4.5.0"></script>
+<script src="assets/motion.js?v=ef8c6bb3"></script>
+<script src="assets/sign.js?v=d46a797c"></script>
+<script src="assets/pet.js?v=a736d54f"></script>
+</body>
+</html>

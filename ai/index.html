@@ -117,6 +117,18 @@ FlexURL is a production URL management platform built around FastAPI, PostgreSQL
   - Firebase Admin SDK authentication, JWT session cookies, Razorpay tier gating, API key management, and dynamic SVG GitHub visitor badges.
 * **Links**: [Live Site](https://flexurl.app) | [Source Code](https://github.com/err0rgod/flexurl)
 
+### Pastebin
+A no-account paste service in one Go binary.
+Pastebin stores text in a single SQLite file and serves HTML, plain text, and JSON from one process. Custom aliases, a live availability check, per-IP write limits, and a nonce CSP keep a public endpoint small and predictable.
+* **Stack**: Go, Gin, SQLite (WAL), nginx, systemd, GitHub Actions
+* **Features & Architecture**:
+  - Single binary with templates and static assets embedded; the same process serves the HTML page, /raw/:id, and JSON API responses.
+  - SQLite with WAL and a 5s busy timeout; unique violations return 409, lock contention 503, and only ErrNoRows returns 404.
+  - 1 MB body cap, 30 writes/min per IP, request timeouts, and a 10s graceful shutdown that finishes in-flight requests before closing the database.
+  - Per-request-nonce CSP, nosniff, no-referrer, UTF-8 validation, and X-Forwarded-* trusted only from a configured proxy.
+  - GitHub Actions runs the tests (cgo/gcc for SQLite), builds a stripped binary, and deploys it to nginx + systemd.
+* **Links**: [Live Site](https://paste.nirbhay.me) | [Source Code](https://github.com/err0rgod/pastebin)
+
 ### Tokenly-Auth
 Database-agnostic authentication & session management for Python.
 A lightweight security toolkit on PyPI that centralizes password hashing, JWT token lifecycle management, and refresh-token rotation without enforcing any specific database ORM or driver. Includes a reference app and documentation portal.

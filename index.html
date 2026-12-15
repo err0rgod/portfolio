@@ -80,7 +80,7 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
   <ul>
     <li>Building <a href="https://zerodaily.in" target="_blank" rel="noopener"><b>zerodaily.in</b></a>, a fully automated tech news platform that turns <b>10,000+ articles a day</b> into short summaries.</li>
     <li><b>Backend &amp; operations engineer at Plany</b> through November 2026. Moved the platform to AWS with zero downtime and cut cloud costs by <b>37%</b>.</li>
-    <li>Valid security disclosures at <b>Spotify</b>, <b>IBM</b>, and <b>Lightspark</b>, and merged PRs in <b>LibrePhotos</b>, <b>Glaze</b>, <b>Flexget</b>, and <b>Meshery</b>.</li>
+    <li>Valid security disclosures at <b>Spotify</b>, <b>IBM</b>, and <b>Lightspark</b>, and merged PRs in <b>TablePro</b>, <b>Meshery</b>, <b>LibrePhotos</b>, <b>Glaze</b>, and <b>Flexget</b>.</li>
   </ul>
   <div class="h-cta">
     <a class="h-btn solid" href="mailto:nirbhay.bin@gmail.com"><svg><use href="#i-mail"/></svg>Send an email</a>
@@ -182,6 +182,15 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
         <span class="h-more">View project <svg><use href="#i-arrow"/></svg></span>
       </div>
     </a>
+    <a class="h-card" href="pastebin.html">
+      <img src="assets/img/pastebin.png" alt="paste.nirbhay.me home page" width="880" height="550" loading="lazy">
+      <div class="h-cardbody">
+        <p class="h-cardtitle">Pastebin <span class="h-status live">Live</span></p>
+        <p>A no-account paste service in one Go binary. One SQLite file with WAL, a 1 MB cap, per-IP write limits, and a nonce CSP, deployed by GitHub Actions to nginx + systemd.</p>
+        <p class="h-stack"><span>Go</span><span>Gin</span><span>SQLite</span><span>nginx</span></p>
+        <span class="h-more">View project <svg><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
     <a class="h-card" href="tokenly.html">
       <img src="assets/img/tokenly.webp" alt="tokenly-auth on PyPI" width="880" height="550" loading="lazy">
       <div class="h-cardbody">
@@ -198,6 +207,11 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section id="contributions" class="h-sec">
   <h2>Open source</h2>
   <div class="h-list">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5035" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Brought per-engine maintenance to the Windows app through the shared Rust core: VACUUM, ANALYZE, REINDEX and CLUSTER on PostgreSQL, OPTIMIZE/ANALYZE/CHECK/REPAIR on MySQL and MariaDB, and VACUUM/ANALYZE/REINDEX/integrity checks on SQLite, with a planner that refuses invalid operations and options before anything runs.</p>
+      <p class="h-meta">6.6k★ native database client · PR #5035 · merged Dec 15, 2026</p>
+    </a>
     <a class="h-row" href="https://github.com/meshery/meshery/pull/24769" target="_blank" rel="noopener">
       <p class="h-rowtitle">Meshery <span class="h-tag">Merged</span></p>
       <p>Made <code>mesheryctl perf apply</code> and <code>perf result</code> match performance profile names exactly and case-insensitively, paging through results so a substring match can't run or fetch the wrong profile. Added regression tests.</p>

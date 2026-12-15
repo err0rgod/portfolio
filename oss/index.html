@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Open source - Nirbhay Katiyar</title>
-<meta name="description" content="Merged and open pull requests by Nirbhay Katiyar in Meshery, LibrePhotos, Glaze, and Flexget.">
+<meta name="description" content="Merged and open pull requests by Nirbhay Katiyar in TablePro, Meshery, LibrePhotos, Glaze, and Flexget.">
 <link rel="canonical" href="https://nirbhay.me/oss/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Open source - Nirbhay Katiyar">
-<meta property="og:description" content="Merged and open pull requests by Nirbhay Katiyar in Meshery, LibrePhotos, Glaze, and Flexget.">
+<meta property="og:description" content="Merged and open pull requests by Nirbhay Katiyar in TablePro, Meshery, LibrePhotos, Glaze, and Flexget.">
 <meta property="og:url" content="https://nirbhay.me/oss/">
 <meta property="og:image" content="https://nirbhay.me/assets/og.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -101,6 +101,27 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
       <p class="h-rowtitle">Meshery <span class="h-tag">Open</span></p>
       <p>Added shared argument validation to <code>adapter deploy</code>, <code>remove</code>, and <code>validate</code>, rejecting extra or unquoted multi-word mesh names before preflight and auth checks.</p>
       <p class="h-meta">mesheryctl adapter · PR #24590 · open</p>
+    </a>
+  </div>
+</section>
+
+<section class="h-sec">
+  <h2>TablePro</h2>
+  <div class="h-list">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5035" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Brought per-engine maintenance to the Windows app through the shared Rust core: VACUUM, ANALYZE, REINDEX and CLUSTER on PostgreSQL; OPTIMIZE, ANALYZE, CHECK and REPAIR TABLE on MySQL and MariaDB; and VACUUM, ANALYZE, REINDEX and integrity checks on SQLite. Each dialect declares what it supports, the planner refuses invalid operations and options before anything runs, and statements execute one at a time outside a transaction so VACUUM and CLUSTER never land inside one.</p>
+      <p class="h-meta">Windows · shared Rust core · PR #5035 · merged Dec 15, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5034" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Made the SQLite driver's integration tests build and run on Windows: Unix-only file-mode and FIFO cases are gated, URI-character file names are tested everywhere, and Windows access-denied or sharing-violation renames report busy only when the target is genuinely locked. Core CI now runs the suite on Windows x64/ARM64 and macOS.</p>
+      <p class="h-meta">core sqlite driver · PR #5034 · merged Dec 15, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5036" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Corrected the contributor guides that still claimed <code>windows/</code> had no <code>changelog.d/</code> directory, pointing them at the app's own changelog fragments.</p>
+      <p class="h-meta">docs · PR #5036 · merged Dec 15, 2026</p>
     </a>
   </div>
 </section>
