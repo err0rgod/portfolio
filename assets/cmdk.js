@@ -16,6 +16,7 @@
   }
   var items = [
     { g: 'Go to', t: 'Experience', k: 'work jobs plany', run: jump('experience') },
+    { g: 'Go to', t: 'Findings', k: 'security research cve rce disclosures vulnerabilities', run: jump('findings') },
     { g: 'Go to', t: 'Live from zerodaily.in', k: 'news wire headlines', run: jump('live') },
     { g: 'Go to', t: 'Projects', k: 'work', run: jump('projects') },
     { g: 'Go to', t: 'Open source', k: 'pull requests prs contributions', run: jump('contributions') },
@@ -25,6 +26,7 @@
     { g: 'Projects', t: 'ZeroDaily', k: 'news app aws', run: go('/zerodaily.html') },
     { g: 'Projects', t: 'Conduit', k: 'browser agents mcp', run: go('/conduit.html') },
     { g: 'Projects', t: 'FlexURL', k: 'url shortener links', run: go('/flexurl.html') },
+    { g: 'Projects', t: 'Pastebin', k: 'go gin sqlite paste service', run: go('/pastebin.html') },
     { g: 'Projects', t: 'tokenly', k: 'auth python pypi', run: go('/tokenly.html') },
     { g: 'Projects', t: 'All projects', k: 'list', run: go('/projects.html') },
     { g: 'Open source', t: 'All contributions', k: 'pull requests prs oss', run: go('/oss/') },

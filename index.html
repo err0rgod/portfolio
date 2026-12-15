@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nirbhay Katiyar</title>
-<meta name="description" content="Nirbhay Katiyar builds production backends, serverless systems, and security tooling. Valid disclosures at Spotify, IBM, Lightspark, and 1win.">
+<meta name="description" content="Nirbhay Katiyar builds production backends, serverless systems, and security tooling. Valid disclosures at Spotify, IBM, Lightspark, and 1win, plus a critical 9.8 RCE in a CNCF project.">
 <link rel="canonical" href="https://nirbhay.me/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Summary for AI agents">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=6b807eea">
+<link rel="stylesheet" href="assets/style.css?v=dca79290">
 <script>
 try {
   var t = localStorage.getItem('nk-theme');
@@ -49,6 +49,7 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
   <p>Index</p>
   <a href="#live" hidden>Live</a>
   <a href="#experience">Experience</a>
+  <a href="#findings">Findings</a>
   <a href="#projects">Projects</a>
   <a href="#contributions">Open source</a>
   <a href="#writing">Writing</a>
@@ -80,7 +81,8 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
   <ul>
     <li>Building <a href="https://zerodaily.in" target="_blank" rel="noopener"><b>zerodaily.in</b></a>, a fully automated tech news platform that turns <b>10,000+ articles a day</b> into short summaries.</li>
     <li><b>Backend &amp; operations engineer at Plany</b> through November 2026. Moved the platform to AWS with zero downtime and cut cloud costs by <b>37%</b>.</li>
-    <li>Valid security disclosures at <b>Spotify</b>, <b>IBM</b>, <b>Lightspark</b>, and <b>1win</b>, and merged PRs in <b>TablePro</b>, <b>Meshery</b>, <b>LibrePhotos</b>, <b>Glaze</b>, and <b>Flexget</b>.</li>
+    <li>Reported a <b>critical 9.8 RCE</b> in a <b>CNCF project</b>, with valid security disclosures at <b>Spotify</b>, <b>IBM</b>, <b>Lightspark</b>, and <b>1win</b>.</li>
+    <li>Merged PRs in <b>TablePro</b>, <b>Meshery</b>, <b>LibrePhotos</b>, <b>Glaze</b>, and <b>Flexget</b>.</li>
   </ul>
   <div class="h-cta">
     <a class="h-btn solid" href="mailto:nirbhay.bin@gmail.com"><svg><use href="#i-mail"/></svg>Send an email</a>
@@ -149,6 +151,23 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
         <li>Wrote reproducible proofs and stayed through remediation.</li>
       </ul>
     </details>
+  </div>
+</section>
+
+<section id="findings" class="h-sec">
+  <h2>Findings</h2>
+  <div class="find">
+    <div class="find-head">
+      <p class="find-title">Critical remote code execution in a CNCF project</p>
+      <span class="find-sev">CVSS 9.8 · Critical</span>
+    </div>
+    <p>A remote code execution vulnerability in a CNCF project. The CVE is pending and technical details are not disclosed yet.</p>
+    <p class="h-meta">CVE pending · details undisclosed</p>
+  </div>
+  <div class="find">
+    <p class="find-title">Valid disclosures across bug bounty programs</p>
+    <p>Triaged reports accepted by Spotify, IBM, Lightspark, and 1win, spanning IDOR, authentication bypass, SSRF, information disclosure, and business-logic bugs.</p>
+    <p class="h-meta">Details stay private per each program's disclosure policy</p>
   </div>
 </section>
 
@@ -272,10 +291,10 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <script src="assets/site.js?v=932088d8"></script>
 <script src="assets/hero.js?v=73bb0a71"></script>
 <script src="assets/live.js?v=7a112f97"></script>
-<script src="assets/cmdk.js?v=577466ad"></script>
+<script src="assets/cmdk.js?v=d726c390"></script>
 <script src="assets/vendor/anime.umd.min.js?v=4.5.0"></script>
-<script src="assets/motion.js?v=ef8c6bb3"></script>
-<script src="assets/sign.js?v=d46a797c"></script>
+<script src="assets/motion.js?v=2bb5e4ac"></script>
+<script src="assets/sign.js?v=7cfb8dbc"></script>
 <script src="assets/pet.js?v=a736d54f"></script>
 </body>
 </html>

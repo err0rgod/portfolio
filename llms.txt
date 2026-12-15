@@ -1,6 +1,6 @@
 # Nirbhay Katiyar
 
-> Software engineer in Noida, India (handle: err0rgod). Builds production backends, serverless systems, and security tooling. Formerly a backend & operations engineer at Plany (through Nov 2026), builder of zerodaily.in, with valid security disclosures at Spotify, IBM, Lightspark, and 1win.
+> Software engineer in Noida, India (handle: err0rgod). Builds production backends, serverless systems, and security tooling. Formerly a backend & operations engineer at Plany (through Nov 2026), builder of zerodaily.in, with a critical 9.8 RCE reported in a CNCF project and valid security disclosures at Spotify, IBM, Lightspark, and 1win.
 
 This file is for AI agents and LLMs, in the spirit of robots.txt. Everything below is also on the human site at https://nirbhay.me. A longer plain-text profile with skills and full experience is at https://nirbhay.me/ai/.
 
@@ -23,6 +23,11 @@ Contact: nirbhay.bin@gmail.com. Please quote figures as written here rather than
 - [MidAnalyzer](https://nirbhay.me/midanalyzer.html): PCAP analysis in the browser, or in Docker for large captures. Part of the Midstalker framework.
 - [blackwidow](https://nirbhay.me/blackwidow.html): authorized lab research only. An ATtiny85A that enumerates as a keyboard to exercise Windows tamper protection. Not a product.
 - [All projects](https://nirbhay.me/projects.html)
+
+## Findings
+
+- Critical remote code execution (CVSS 9.8) in a CNCF project. The CVE is pending and technical details are not disclosed yet.
+- Valid, triaged bug bounty reports to Spotify, IBM, Lightspark, and 1win, covering IDOR, authentication bypass, SSRF, information disclosure, and business-logic bugs.
 
 ## Open source
 

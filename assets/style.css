@@ -9,6 +9,9 @@
   --navbg: rgba(244, 241, 234, 0.92);
   --log-bg: #1c1a17;
   --log-fg: #e7e1d6;
+  --crit: #9c3526;
+  --crit-bg: #f8e9e4;
+  --crit-line: #e3c2b9;
   color-scheme: light;
 }
 html.dark {
@@ -21,6 +24,9 @@ html.dark {
   --navbg: rgba(18, 17, 16, 0.92);
   --log-bg: #0c0b0a;
   --log-fg: #e7e1d6;
+  --crit: #e58c7c;
+  --crit-bg: #261715;
+  --crit-line: #5a3029;
   color-scheme: dark;
 }
 
@@ -563,6 +569,27 @@ pre.code .n { color: #e3c7a1; }
 .h-row code { font-size: 0.86em; }
 .h-meta { margin-top: 6px; color: var(--faint); font-size: 14px; }
 .h-row:hover .h-rowtitle { text-decoration: underline; text-underline-offset: 4px; }
+
+.find { padding: 18px 0; border-top: 1px solid var(--line); }
+.find:last-child { border-bottom: 1px solid var(--line); }
+.find-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.find-title { font-size: 19px; font-weight: 500; line-height: 1.25; }
+.find-sev {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--crit-line);
+  border-radius: 999px;
+  background: var(--crit-bg);
+  color: var(--crit);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.find p { margin-top: 6px; color: var(--soft); font-size: 16px; line-height: 1.45; }
+.find .find-title { color: var(--ink); }
+.find .h-meta { margin-top: 6px; color: var(--faint); font-size: 14px; }
 
 .h-contact { color: var(--soft); }
 .home .email { font-size: clamp(24px, 4vw, 34px); }

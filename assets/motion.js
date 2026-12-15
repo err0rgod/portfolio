@@ -187,7 +187,7 @@
     });
   });
 
-  watch($('.dsec > .dsub, .dsec > p, .dsec .dlinks > *, .arch, pre.code, .warnbox, .repo, ul.feat li, .h-row, .cal-total, .h-contact, .h-all, .h-live-more, .h-foot, .p-next'), hide, rise);
+  watch($('.dsec > .dsub, .dsec > p, .dsec .dlinks > *, .arch, pre.code, .warnbox, .repo, ul.feat li, .h-row, .find, .cal-total, .h-contact, .h-all, .h-live-more, .h-foot, .p-next'), hide, rise);
 
   watch($('.sbox'), function (el) {
     hide(el);
