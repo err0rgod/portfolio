@@ -108,6 +108,36 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section class="h-sec">
   <h2>TablePro</h2>
   <div class="h-list">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5068" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Exposed the core's CSV export options through the Rust FFI and interop layer, bringing delimiter, quoting, header, and formatting choices to Windows export results. Settings persist across sessions while formula sanitizing stays on the local machine.</p>
+      <p class="h-meta">Windows · CSV export · PR #5068 · merged Dec 17, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5065" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Added JSON Lines export to the Windows app, backed by the core's existing <code>JsonLinesEncoder</code> and exposed through the FFI, with one JSON object per row and the <code>.jsonl</code> extension covered by Rust and C# tests.</p>
+      <p class="h-meta">Windows · JSON Lines export · PR #5065 · merged Dec 16, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5054" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Stopped macOS refresh from throwing away a large table's row total. Estimates now survive refreshes and get re-read, exact totals are retired when filters change, and stale counts are handled consistently across DuckDB, MongoDB, and DynamoDB.</p>
+      <p class="h-meta">macOS · pagination · PR #5054 · merged Dec 16, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5050" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Added a core <code>ServerSettingsDialect</code> for server variables and status counters across PostgreSQL, MySQL, MariaDB, and SQL Server, surfaced through a read-only, filterable Windows dialog with per-section refresh and error handling.</p>
+      <p class="h-meta">Windows · server settings · PR #5050 · merged Dec 16, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5048" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Stopped result spills from blocking reads waiting on the result store lock. A waiting read now aborts an in-flight spill, partial files are removed on abort or write failure, and off-screen memory-budget reads no longer wait behind disk writes.</p>
+      <p class="h-meta">core · result storage · PR #5048 · merged Dec 16, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5046" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Added a Windows server-process manager for PostgreSQL, MySQL, MariaDB, and SQL Server, with live session lists, query cancellation, and guarded session termination. It re-checks session identity before acting and also fixes the macOS PostgreSQL dashboard's handling of hidden sessions.</p>
+      <p class="h-meta">Windows · server processes · PR #5046 · merged Dec 15, 2026</p>
+    </a>
     <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5035" target="_blank" rel="noopener">
       <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
       <p>Brought per-engine maintenance to the Windows app through the shared Rust core: VACUUM, ANALYZE, REINDEX and CLUSTER on PostgreSQL; OPTIMIZE, ANALYZE, CHECK and REPAIR TABLE on MySQL and MariaDB; and VACUUM, ANALYZE, REINDEX and integrity checks on SQLite. Each dialect declares what it supports, the planner refuses invalid operations and options before anything runs, and statements execute one at a time outside a transaction so VACUUM and CLUSTER never land inside one.</p>

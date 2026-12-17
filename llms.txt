@@ -33,6 +33,12 @@ Contact: nirbhay.bin@gmail.com. Please quote figures as written here rather than
 
 Full list: https://nirbhay.me/oss/
 
+- [TablePro #5068](https://github.com/TableProApp/TablePro/pull/5068): merged. Exposed the core's CSV options through the Rust FFI and interop layer, adding configurable delimiters, quoting, headers and formatting to Windows exports, with settings persisted and formula sanitizing kept local.
+- [TablePro #5065](https://github.com/TableProApp/TablePro/pull/5065): merged. Added JSON Lines export to the Windows app using the core's JsonLinesEncoder, with FFI, interop and model test coverage.
+- [TablePro #5054](https://github.com/TableProApp/TablePro/pull/5054): merged. Kept large-table row totals across macOS refreshes, re-reading estimates and retiring exact totals when filters change, with coverage for DuckDB, MongoDB and DynamoDB.
+- [TablePro #5050](https://github.com/TableProApp/TablePro/pull/5050): merged. Added a core ServerSettingsDialect and a read-only Windows dialog for server variables and status across PostgreSQL, MySQL, MariaDB and SQL Server.
+- [TablePro #5048](https://github.com/TableProApp/TablePro/pull/5048): merged. Stopped result spills from blocking reads waiting on the result store lock, with abort cleanup and lock-free off-screen budget reads.
+- [TablePro #5046](https://github.com/TableProApp/TablePro/pull/5046): merged. Added a Windows server-process manager with live session lists, guarded query cancellation and session termination across PostgreSQL, MySQL, MariaDB and SQL Server, and fixed macOS PostgreSQL dashboard session handling.
 - [TablePro #5035](https://github.com/TableProApp/TablePro/pull/5035): merged. Brought per-engine maintenance (VACUUM, ANALYZE, REINDEX, CLUSTER, OPTIMIZE/CHECK/REPAIR TABLE, SQLite integrity checks) to the Windows app through the shared Rust core, with a planner that refuses invalid operations and options before anything runs.
 - [TablePro #5034](https://github.com/TableProApp/TablePro/pull/5034): merged. Made the SQLite driver's integration tests build and run on Windows, with Unix-only cases gated, Windows rename errors mapped correctly, and core CI running on Windows x64/ARM64 and macOS.
 - [TablePro #5036](https://github.com/TableProApp/TablePro/pull/5036): merged. Corrected contributor guides that still claimed windows/ had no changelog.d/ directory.
