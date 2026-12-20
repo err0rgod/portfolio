@@ -217,10 +217,10 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section id="contributions" class="h-sec">
   <h2>Open source</h2>
   <div class="h-list">
-    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5068" target="_blank" rel="noopener">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5130" target="_blank" rel="noopener">
       <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
-      <p>Exposed the core's CSV export options through the Rust FFI and interop layer, bringing delimiter, quoting, header, and formatting choices to Windows export results. Settings persist across sessions while formula sanitizing stays on the local machine.</p>
-      <p class="h-meta">Windows · CSV export · PR #5068 · merged Dec 17, 2026</p>
+      <p>Kept settings and commands apart in the command palette's scopes: rows are filtered by the selected scope's exact kinds after the core ranks them, since the core gives settings and commands the same kind, and each empty-query section is named from the rows kept in scope. Added ranker tests for both scopes, with and without a query.</p>
+      <p class="h-meta">windows · PR #5130 · merged Dec 20, 2026</p>
     </a>
     <a class="h-row" href="https://github.com/meshery/meshery/pull/24769" target="_blank" rel="noopener">
       <p class="h-rowtitle">Meshery <span class="h-tag">Merged</span></p>

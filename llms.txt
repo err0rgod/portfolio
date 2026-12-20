@@ -33,6 +33,13 @@ Contact: nirbhay.bin@gmail.com. Please quote figures as written here rather than
 
 Full list: https://nirbhay.me/oss/
 
+- [TablePro #5130](https://github.com/TableProApp/TablePro/pull/5130): merged. Kept settings and commands apart in the command palette's scopes, filtering ranked rows by the scope's exact kinds and naming empty-query sections from the rows kept in scope, with ranker tests.
+- [TablePro #5087](https://github.com/TableProApp/TablePro/pull/5087): merged. Added a Windows-only test that pages through and exports a million-row SQLite table, checking every id and label under per-step time and memory bounds.
+- [TablePro #5103](https://github.com/TableProApp/TablePro/pull/5103): merged. Added a Windows live test over a 50,000-table catalog on PostgreSQL and MySQL, bounding listing, search, and completion times.
+- [TablePro #5088](https://github.com/TableProApp/TablePro/pull/5088): merged. Added a UI test that kills the app mid-save under a hot SQLite rollback journal and verifies rollback and recovery on relaunch.
+- [TablePro #5085](https://github.com/TableProApp/TablePro/pull/5085): merged. Added crash reporting on next launch: per-crash report files, pruning to the newest 20, and a one-time offer that opens the report in File Explorer, with model, localization, and UI tests.
+- [TablePro #5086](https://github.com/TableProApp/TablePro/pull/5086): merged. Added SQLite to the Windows live tests, reading the core's shared value corpus through a table page and the query editor.
+- [TablePro #5089](https://github.com/TableProApp/TablePro/pull/5089): merged. Documented the Windows threat surfaces in the scanner's threat model, from interop and MCP to updates, secrets, the terminal, and SSH/TLS.
 - [TablePro #5068](https://github.com/TableProApp/TablePro/pull/5068): merged. Exposed the core's CSV options through the Rust FFI and interop layer, adding configurable delimiters, quoting, headers and formatting to Windows exports, with settings persisted and formula sanitizing kept local.
 - [TablePro #5065](https://github.com/TableProApp/TablePro/pull/5065): merged. Added JSON Lines export to the Windows app using the core's JsonLinesEncoder, with FFI, interop and model test coverage.
 - [TablePro #5054](https://github.com/TableProApp/TablePro/pull/5054): merged. Kept large-table row totals across macOS refreshes, re-reading estimates and retiring exact totals when filters change, with coverage for DuckDB, MongoDB and DynamoDB.
@@ -42,6 +49,8 @@ Full list: https://nirbhay.me/oss/
 - [TablePro #5035](https://github.com/TableProApp/TablePro/pull/5035): merged. Brought per-engine maintenance (VACUUM, ANALYZE, REINDEX, CLUSTER, OPTIMIZE/CHECK/REPAIR TABLE, SQLite integrity checks) to the Windows app through the shared Rust core, with a planner that refuses invalid operations and options before anything runs.
 - [TablePro #5034](https://github.com/TableProApp/TablePro/pull/5034): merged. Made the SQLite driver's integration tests build and run on Windows, with Unix-only cases gated, Windows rename errors mapped correctly, and core CI running on Windows x64/ARM64 and macOS.
 - [TablePro #5036](https://github.com/TableProApp/TablePro/pull/5036): merged. Corrected contributor guides that still claimed windows/ had no changelog.d/ directory.
+- [TablePro #5152](https://github.com/TableProApp/TablePro/pull/5152): open. Guards Allow File Access against a DuckDB file that changed since connecting, naming the file in the dialog and refusing with a toast instead of reconnecting, with unit and widget tests.
+- [MeshSync #781](https://github.com/meshery/meshsync/pull/781): merged. Tracked Tier-3 informer stores separately from primary stores so discovery updates no longer wipe them, merging them into snapshot listings with deduplication and namespace filtering and pruning them on stop or restart, with race tests.
 - [Meshery #24769](https://github.com/meshery/meshery/pull/24769): merged. Made mesheryctl perf apply and perf result match performance profile names exactly and case-insensitively, paging through results so a substring match cannot run or fetch the wrong profile.
 - [Meshery #24211](https://github.com/meshery/meshery/pull/24211): merged. Moved mesheryctl system uninstall argument validation into Cobra's Args stage so unexpected arguments fail with a structured error before preflight health checks, with table-driven and e2e tests.
 - [Meshery #24484](https://github.com/meshery/meshery/pull/24484): merged. Added a newcomers-call introduction to the project meeting notes.

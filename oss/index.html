@@ -62,6 +62,11 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section id="contributions" class="h-sec p-first">
   <h2>Meshery</h2>
   <div class="h-list">
+    <a class="h-row" href="https://github.com/meshery/meshsync/pull/781" target="_blank" rel="noopener">
+      <p class="h-rowtitle">MeshSync <span class="h-tag">Merged</span></p>
+      <p>Tracked Tier-3 informer stores separately from the primary stores so discovery updates no longer wipe them, merged them into snapshot listings with deduplication and namespace filtering, and pruned them the moment an infrastructure stops or restarts. Added race tests for snapshot contents, pruning, and concurrent reconcile and shutdown.</p>
+      <p class="h-meta">meshsync · PR #781 · merged Dec 19, 2026</p>
+    </a>
     <a class="h-row" href="https://github.com/meshery/meshery/pull/24769" target="_blank" rel="noopener">
       <p class="h-rowtitle">Meshery <span class="h-tag">Merged</span></p>
       <p>Made <code>mesheryctl perf apply</code> and <code>perf result</code> match performance profile names exactly and case-insensitively, paging through results so a substring match can't run or fetch the wrong profile. Added regression tests.</p>
@@ -108,6 +113,41 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section class="h-sec">
   <h2>TablePro</h2>
   <div class="h-list">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5130" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Kept settings and commands apart in the command palette's scopes: rows are filtered by the selected scope's exact kinds after the core ranks them, since the core gives settings and commands the same kind, and each empty-query section is named from the rows kept in scope. Added ranker tests for both scopes, with and without a query.</p>
+      <p class="h-meta">windows · PR #5130 · merged Dec 20, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5087" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Added a Windows-only test that fills SQLite with a million rows, reads all 1,000 pages of 1,000 rows by offset, jumps to the last page, and exports the table as quoted CSV, checking every id and label under per-step time and memory bounds so a stall fails at its bound instead of the job's timeout.</p>
+      <p class="h-meta">windows · PR #5087 · merged Dec 19, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5103" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Added a Windows live test over a 50,000-table catalog, 100 schemas of 500 tables on PostgreSQL and one database of 50,000 on MySQL, measuring listing, search, and completion under the same bounds as Linux. Each untimed check ranks every proposal and compares the full table set.</p>
+      <p class="h-meta">windows · PR #5103 · merged Dec 19, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5088" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Added a UI test that kills the app mid-save while SQLite holds a hot rollback journal, then verifies the relaunch rolls back the rename and the insert, <code>PRAGMA integrity_check</code> is <code>ok</code>, and Save stays blocked until Discard. Runs in CI's Windows x64 and Arm64 jobs.</p>
+      <p class="h-meta">windows · PR #5088 · merged Dec 18, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5085" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Added crash reporting on next launch: a managed crash writes its own report with the version, build, OS, and the whole exception, launch prunes to the newest 20 so a crash loop stays bounded, and the primary window offers each new report once, opening it selected in File Explorer. Covered by model, localization, and UI tests.</p>
+      <p class="h-meta">windows · PR #5085 · merged Dec 18, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5086" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Added SQLite to the Windows live tests, reading every value of the core's shared value corpus through a table page and the query editor, alongside the shared listing, structure, save, and explain cases. SQLite now runs in every Windows job.</p>
+      <p class="h-meta">windows · PR #5086 · merged Dec 18, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5089" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
+      <p>Documented the Windows threat surfaces in the scanner's threat model, covering interop, activation, MCP and the CLI, AI tool calls, updates, secrets and policy, sync, logging, files, the terminal, rendering, and SSH/TLS, with Windows severity examples and test commands.</p>
+      <p class="h-meta">windows · PR #5089 · merged Dec 18, 2026</p>
+    </a>
     <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5068" target="_blank" rel="noopener">
       <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
       <p>Exposed the core's CSV export options through the Rust FFI and interop layer, bringing delimiter, quoting, header, and formatting choices to Windows export results. Settings persist across sessions while formula sanitizing stays on the local machine.</p>
@@ -152,6 +192,11 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
       <p class="h-rowtitle">TablePro <span class="h-tag">Merged</span></p>
       <p>Corrected the contributor guides that still claimed <code>windows/</code> had no <code>changelog.d/</code> directory, pointing them at the app's own changelog fragments.</p>
       <p class="h-meta">docs · PR #5036 · merged Dec 15, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5152" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro <span class="h-tag">Open</span></p>
+      <p>Guarded Allow File Access against a changed DuckDB file: the live session's file is checked against the stored connection before access is enabled, the dialog names the file path alongside the connection name, and a change while the dialog is open shows a toast instead of reconnecting. Covered by unit and widget tests.</p>
+      <p class="h-meta">linux · PR #5152 · open</p>
     </a>
   </div>
 </section>
