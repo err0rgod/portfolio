@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Open source - Nirbhay Katiyar</title>
-<meta name="description" content="Merged and open pull requests by Nirbhay Katiyar in TablePro, Meshery, LibrePhotos, Glaze, and Flexget.">
+<meta name="description" content="Merged and open pull requests by Nirbhay Katiyar in TablePro, Meshery, MeshKit, MeshSync, LibrePhotos, Glaze, and Flexget.">
 <link rel="canonical" href="https://nirbhay.me/oss/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Open source - Nirbhay Katiyar">
-<meta property="og:description" content="Merged and open pull requests by Nirbhay Katiyar in TablePro, Meshery, LibrePhotos, Glaze, and Flexget.">
+<meta property="og:description" content="Merged and open pull requests by Nirbhay Katiyar in TablePro, Meshery, MeshKit, MeshSync, LibrePhotos, Glaze, and Flexget.">
 <meta property="og:url" content="https://nirbhay.me/oss/">
 <meta property="og:image" content="https://nirbhay.me/assets/og.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -62,6 +62,11 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section id="contributions" class="h-sec p-first">
   <h2>Meshery</h2>
   <div class="h-list">
+    <a class="h-row" href="https://github.com/meshery/meshkit/pull/1356" target="_blank" rel="noopener">
+      <p class="h-rowtitle">MeshKit</p>
+      <p>Fixed NATS subscription teardown: each subscription now tracks its callbacks with a context and wait group so <code>Unsubscribe</code> cancels in-flight handlers, releases sends blocked on <code>msgch</code>, and waits for them to finish. Serialized subscribe and teardown under a mutex, made <code>CloseConnection</code> tear down every tracked subscription, and guarded against nil trackers and already-closed connections, with lifecycle and concurrency tests.</p>
+      <p class="h-meta">meshkit broker · PR #1356 · merged Dec 22, 2026</p>
+    </a>
     <a class="h-row" href="https://github.com/meshery/meshsync/pull/781" target="_blank" rel="noopener">
       <p class="h-rowtitle">MeshSync</p>
       <p>Tracked Tier-3 informer stores separately from the primary stores so discovery updates no longer wipe them, merged them into snapshot listings with deduplication and namespace filtering, and pruned them the moment an infrastructure stops or restarts. Added race tests for snapshot contents, pruning, and concurrent reconcile and shutdown.</p>
@@ -113,6 +118,31 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section class="h-sec">
   <h2>TablePro</h2>
   <div class="h-list">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5470" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Reworked Linux's Structure tab around a column table (name, type, nullable, default, key) with editable cells and a detail pane for the selected column. Moved the section switcher into the top bar across columns, indexes, foreign keys, options, and SQL, and moved <code>Drop Table…</code> into More Structure Actions. Added widget tests for column edits, read-only connections, and removing the last column.</p>
+      <p class="h-meta">linux · PR #5470 · merged Dec 23, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5469" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Split Linux's connect dialog into navigation pages: essentials and Color/Group on the form, with Network, Safety, and Advanced as subpages whose rows summarize their current values. Failed Test Connection checks now show the full reason inline with selectable text, a screen-reader announcement, and a TLS fix button; added widget tests for engine or URL changes mid-test and every page's accessibility.</p>
+      <p class="h-meta">linux · PR #5469 · merged Dec 23, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5154" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Closed a DuckDB file-access gap: Allow File Access now refuses a connection whose file lives on the SSH host, with FFI and storage tests confirming the grant matches the file the connection actually opens.</p>
+      <p class="h-meta">core · PR #5154 · merged Dec 21, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5153" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added per-engine data type suggestions for column definitions across <code>CREATE TABLE</code> and <code>ALTER TABLE</code> column clauses, keeping ClickHouse's case-sensitive spellings and skipping catalog fetches in the new <code>ColumnType</code> completion scope. Covered by core, FFI, Linux, and Windows tests.</p>
+      <p class="h-meta">core completion · PR #5153 · merged Dec 21, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5152" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Stopped Linux from asking the file-access question for a DuckDB file that moved to the SSH host while the dialog was open; it now shows the refusal toast instead, with a widget test waiting for the replacement session.</p>
+      <p class="h-meta">linux · PR #5152 · merged Dec 21, 2026</p>
+    </a>
     <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5130" target="_blank" rel="noopener">
       <p class="h-rowtitle">TablePro</p>
       <p>Kept settings and commands apart in the command palette's scopes: rows are filtered by the selected scope's exact kinds after the core ranks them, since the core gives settings and commands the same kind, and each empty-query section is named from the rows kept in scope. Added ranker tests for both scopes, with and without a query.</p>
@@ -193,10 +223,15 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
       <p>Corrected the contributor guides that still claimed <code>windows/</code> had no <code>changelog.d/</code> directory, pointing them at the app's own changelog fragments.</p>
       <p class="h-meta">docs · PR #5036 · merged Dec 15, 2026</p>
     </a>
-    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5152" target="_blank" rel="noopener">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5475" target="_blank" rel="noopener">
       <p class="h-rowtitle">TablePro</p>
-      <p>Guarded Allow File Access against a changed DuckDB file: the live session's file is checked against the stored connection before access is enabled, the dialog names the file path alongside the connection name, and a change while the dialog is open shows a toast instead of reconnecting. Covered by unit and widget tests.</p>
-      <p class="h-meta">linux · PR #5152 · open</p>
+      <p>Staged sidebar Drop Table and Truncate Table until Save instead of executing immediately, extracting the core catalog-batch rules and adding a pending-changes bar with Preview SQL, Discard, and Save plus close/disconnect guards.</p>
+      <p class="h-meta">linux · PR #5475 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5467" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Reorganized Linux menus: a New submenu and Organize section in the connection menu, row actions ahead of column actions in the grid cell menu, and grouped sections across the main, session, and editor menus.</p>
+      <p class="h-meta">linux · PR #5467 · open</p>
     </a>
   </div>
 </section>
@@ -204,6 +239,11 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section class="h-sec">
   <h2>Other projects</h2>
   <div class="h-list">
+    <a class="h-row" href="https://github.com/LibrePhotos/librephotos/pull/3576" target="_blank" rel="noopener">
+      <p class="h-rowtitle">LibrePhotos</p>
+      <p>Normalized person names case-insensitively on the backend: added NFC-cleaned comparison helpers, a migration, and matching logic so "Alice" and "alice" resolve to the same person.</p>
+      <p class="h-meta">open · django backend</p>
+    </a>
     <a class="h-row" href="https://github.com/LibrePhotos/librephotos/pull/2558" target="_blank" rel="noopener">
       <p class="h-rowtitle">LibrePhotos</p>
       <p>Added a "Without Location" view for every photo missing GPS data, with tests across the Django API, the shared API client, and the React frontend.</p>

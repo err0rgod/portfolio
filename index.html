@@ -82,7 +82,7 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
     <li>Building <a href="https://zerodaily.in" target="_blank" rel="noopener"><b>zerodaily.in</b></a>, a fully automated tech news platform that turns <b>10,000+ articles a day</b> into short summaries.</li>
     <li><b>Backend &amp; operations engineer at Plany</b> through November 2026. Moved the platform to AWS with zero downtime and cut cloud costs by <b>37%</b>.</li>
     <li>Reported a <b>critical 9.8 RCE</b> in a <b>CNCF project</b>, with valid security disclosures at <b>Spotify</b>, <b>IBM</b>, <b>Lightspark</b>, and <b>1win</b>.</li>
-    <li>Merged PRs in <b>TablePro</b>, <b>Meshery</b>, <b>LibrePhotos</b>, <b>Glaze</b>, and <b>Flexget</b>.</li>
+    <li>Merged PRs in <b>TablePro</b>, <b>Meshery</b>, <b>MeshKit</b>, <b>MeshSync</b>, <b>LibrePhotos</b>, <b>Glaze</b>, and <b>Flexget</b>.</li>
   </ul>
   <div class="h-cta">
     <a class="h-btn solid" href="mailto:nirbhay.bin@gmail.com"><svg><use href="#i-mail"/></svg>Send an email</a>
@@ -205,8 +205,8 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
       <img src="assets/img/pastebin.png" alt="paste.nirbhay.me home page" width="880" height="550" loading="lazy">
       <div class="h-cardbody">
         <p class="h-cardtitle">Pastebin <span class="h-status live">Live</span></p>
-        <p>A no-account paste service in one Go binary. One SQLite file with WAL, a 1 MB cap, per-IP write limits, and a nonce CSP, deployed by GitHub Actions to nginx + systemd.</p>
-        <p class="h-stack"><span>Go</span><span>Gin</span><span>SQLite</span><span>nginx</span></p>
+        <p>A no-account paste service in one Go binary. One SQLite file with WAL, a 1 MB cap, split per-IP write and check limits, a nonce CSP, and a <code>cpaste</code> CLI in Go, Python, and npm. Deployed by GitHub Actions to nginx + systemd.</p>
+        <p class="h-stack"><span>Go</span><span>Gin</span><span>SQLite</span><span>CLI</span></p>
         <span class="h-more">View project <svg><use href="#i-arrow"/></svg></span>
       </div>
     </a>
@@ -217,10 +217,10 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section id="contributions" class="h-sec">
   <h2>Open source</h2>
   <div class="h-list">
-    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5130" target="_blank" rel="noopener">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5470" target="_blank" rel="noopener">
       <p class="h-rowtitle">TablePro</p>
-      <p>Kept settings and commands apart in the command palette's scopes: rows are filtered by the selected scope's exact kinds after the core ranks them, since the core gives settings and commands the same kind, and each empty-query section is named from the rows kept in scope. Added ranker tests for both scopes, with and without a query.</p>
-      <p class="h-meta">windows · PR #5130 · merged Dec 20, 2026</p>
+      <p>Reworked Linux's Structure tab around a column table (name, type, nullable, default, key) with editable cells and a detail pane for the selected column. Moved the section switcher into the top bar across columns, indexes, foreign keys, options, and SQL, and moved <code>Drop Table…</code> into More Structure Actions. Added widget tests for column edits, read-only connections, and removing the last column.</p>
+      <p class="h-meta">linux · PR #5470 · merged Dec 23, 2026</p>
     </a>
     <a class="h-row" href="https://github.com/meshery/meshery/pull/24769" target="_blank" rel="noopener">
       <p class="h-rowtitle">Meshery</p>

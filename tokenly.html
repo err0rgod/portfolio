@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>tokenly - Nirbhay Katiyar</title>
-<meta name="description" content="tokenly-auth - database-agnostic Python authentication library on PyPI. Argon2id, JWT access tokens, opaque refresh tokens, 1,480 all-time downloads.">
+<meta name="description" content="tokenly-auth - database-agnostic Python authentication library on PyPI. Argon2id, JWT access tokens with claims and revocation, refresh-token rotation, typed exceptions, OTP, and rate limiting.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="tokenly - Nirbhay Katiyar">
-<meta property="og:description" content="tokenly-auth - database-agnostic Python authentication library on PyPI. Argon2id, JWT access tokens, opaque refresh tokens, 1,480 all-time downloads.">
+<meta property="og:description" content="tokenly-auth - database-agnostic Python authentication library on PyPI. Argon2id, JWT access tokens, refresh-token rotation, typed exceptions, and zero ORM opinions.">
 <meta property="og:image" content="https://nirbhay.me/assets/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -45,12 +45,13 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
   <div class="wrap">
     <a class="back" href="projects.html">← Projects</a>
     <h1>tokenly <span class="g">Auth without an ORM</span></h1>
-    <p class="tagline">Authentication for Python when you already have a database. Argon2id, JWT access tokens, and refresh tokens stored as hashes. No ORM. On PyPI, 1,480 downloads.</p>
+    <p class="tagline">Database-agnostic authentication primitives for Python: Argon2id, JWTs with claims and revocation, refresh-token rotation, typed errors, and OTP. You own the schema and the query; tokenly does the cryptography and gives you the result.</p>
     <div class="dlinks">
       <a class="btn solid" href="https://pypi.org/project/tokenly-auth/" target="_blank" rel="noopener">pypi ↗</a>
+      <a class="btn line" href="https://tokenly.nirbhay.me" target="_blank" rel="noopener">docs ↗</a>
       <a class="btn line" href="https://github.com/err0rgod/tokenly" target="_blank" rel="noopener">library repo</a>
       <a class="btn line" href="https://github.com/err0rgod/tokenly-app" target="_blank" rel="noopener">demo app</a>
-      <a class="btn line" href="https://github.com/err0rgod/tokenly-auth-docs" target="_blank" rel="noopener">docs</a>
+      <a class="btn line" href="https://github.com/err0rgod/tokenly-auth-docs" target="_blank" rel="noopener">docs repo</a>
       <a class="btn line" href="https://err0rgod.medium.com/why-passwords-should-never-be-stored-in-plain-text-2feddba25c54" target="_blank" rel="noopener">write-up ↗</a>
     </div>
   </div>
@@ -61,12 +62,12 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
   <!-- ============ NUMBERS ============ -->
   <div class="dsec">
     <h2>Numbers</h2>
-    <p class="dsub">Small library, real users</p>
+    <p class="dsub">A small toolkit with a wide release</p>
     <div class="statboxes">
-      <div class="sbox p"><div class="n">1,480</div><div class="l">PYPI DOWNLOADS · ALL TIME<br>and compounding</div></div>
-      <div class="sbox"><div class="n">v1.1.4</div><div class="l">CURRENT RELEASE<br>actively maintained</div></div>
-      <div class="sbox b"><div class="n">0</div><div class="l">ORM / DB DEPENDENCIES<br>postgres? mongo? your call</div></div>
-      <div class="sbox a"><div class="n">≥3.8</div><div class="l">PYTHON SUPPORT<br>MIT licensed</div></div>
+      <div class="sbox p"><div class="n">3.0.0</div><div class="l">CURRENT RELEASE<br>2.0 rework landed Dec 2026</div></div>
+      <div class="sbox"><div class="n">193</div><div class="l">TESTS PASSING<br>Python 3.9 – 3.13</div></div>
+      <div class="sbox b"><div class="n">2</div><div class="l">RUNTIME DEPENDENCIES<br>pyjwt and argon2-cffi only</div></div>
+      <div class="sbox a"><div class="n">0</div><div class="l">ORM / DB COUPLING<br>bring your own storage</div></div>
     </div>
   </div>
 
@@ -75,29 +76,37 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
     <h2>Design</h2>
     <p class="dsub">Security primitives, not opinions about your schema</p>
     <ul class="feat">
-      <li><b>Argon2id by default</b> - password hashing via argon2-cffi's PasswordHasher with the OWASP-recommended algorithm. No md5 nostalgia here.</li>
-      <li><b>Refresh tokens are NOT JWTs</b> - they're <code>secrets.token_urlsafe(64)</code> opaque strings, and only their <b>SHA-256 hash</b> ever touches a database. A leaked refresh-token table leaks nothing usable.</li>
-      <li><b>JWT access tokens, 15-minute fuse</b> - <code>sub</code>, <code>jti</code>, <code>iat</code>, <code>exp</code> - short-lived by default so a stolen access token expires before lunch.</li>
-      <li><b>Dict-style API</b> - <code>Security["hash"](pw)</code>, <code>Security["verify"](pw, hash)</code>, <code>Security["reset"](...)</code>. An unusual, javascript-flavored interface that makes the security surface feel like a toolbox, not a framework.</li>
-      <li><b>@require_auth decorator</b> - wraps any function whose first arg is a token string; the decoded payload is injected into your handler. Framework-agnostic: Flask, FastAPI, raw sockets, whatever.</li>
-      <li><b>Duck-typed rate limiting</b> - <code>RateLimiter(storage_client)</code> works against anything exposing <code>.incr()</code> and <code>.expire()</code>. Redis, memcached, a dict in a trench coat - all valid.</li>
-      <li><b>Brute-force hooks</b> - <code>verifyPassword</code> accepts <code>locked_until</code> / <code>failed_attempts</code> and refuses to even try while locked. State stays with you; the primitive enforces it.</li>
+      <li><b>Argon2id by default</b> - password hashing via argon2-cffi. Hashes are self-describing, and <code>needs_password_rehash</code> / <code>verify_and_rehash</code> detect old parameters and upgrade them on login.</li>
+      <li><b>JWT access tokens with real claims</b> - <code>iss</code>, <code>aud</code>, <code>nbf</code>, roles, scopes, and custom claims guarded against overwriting reserved ones. Missing scopes raise a distinct <code>InsufficientScopeError</code>, and revocation is a callback over your own store.</li>
+      <li><b>Refresh-token rotation with reuse detection</b> - <code>RefreshManager.new_session</code> and <code>rotate</code> hash tokens with SHA-256, track a family, and raise <code>RefreshTokenReuseError</code> when a stale token is replayed so the whole family can be revoked.</li>
+      <li><b>Typed exception hierarchy</b> - everything inherits from <code>TokenlyError</code> (itself a <code>ValueError</code>, so old handlers keep working), with precise classes for expired, invalid, revoked, rate-limited, locked, reused, expired OTP, and insufficient scope.</li>
+      <li><b>Rate limiting with HTTP headers</b> - <code>RateLimiter.check()</code> never raises and returns a <code>RateLimitResult</code> that renders <code>X-RateLimit-*</code> and <code>Retry-After</code> headers; storage is any in-memory or custom store.</li>
+      <li><b>OTP and policy helpers</b> - constant-time one-time-code generation, hashing, verification, and expiry; <code>PasswordPolicy</code> / <code>UsernamePolicy</code> validation objects sit alongside.</li>
+      <li><b>Framework-neutral</b> - PEP 544 storage protocols (<code>RateLimitStore</code>, <code>RevocationStore</code>), an in-memory reference store, and <code>extract_bearer_token()</code> that works with FastAPI, Flask, Starlette, or bare WSGI.</li>
+      <li><b>PEP 8 public API</b> - <code>hash_password</code>, <code>verify_password</code>, <code>JWTHandler</code>, <code>create_jwt</code>, <code>verify_jwt</code>. Version 3.0.0 removes the deprecated 1.x aliases; <code>TokenHandler</code> and <code>SessionManager</code> remain warning-free aliases.</li>
     </ul>
   </div>
 
   <!-- ============ CODE ============ -->
   <div class="dsec">
     <h2>In use</h2>
-    <p class="dsub">Three lines to a protected route</p>
-    <pre class="code"><span class="k">from</span> tokenly_auth <span class="k">import</span> TokenHandler, require_auth, Security
+    <p class="dsub">Verify with claims, then rotate</p>
+    <pre class="code"><span class="k">from</span> tokenly_auth <span class="k">import</span> JWTHandler, RefreshManager, RevokedTokenError
 
-handler = <span class="s">TokenHandler</span>(SECRET_KEY=<span class="s">"…"</span>)
-tokens  = handler.createJwt(sub=user.id)   <span class="c"># {access_token, refresh_token, refresh_days}</span>
+handler = <span class="s">JWTHandler</span>(SECRET_KEY=<span class="s">"…"</span>)
+tokens  = handler.create_jwt(sub=user.id, audience=<span class="s">"api://payments"</span>, scopes=[<span class="s">"read:payments"</span>])
 
-<span class="k">@require_auth</span>(jwt_handler=handler)
-<span class="k">def</span> <span class="s">dashboard</span>(payload):
-    <span class="c"># payload is already verified &amp; decoded. ship the route.</span>
-    ...</pre>
+payload = handler.verify_jwt(
+    tokens[<span class="s">"access_token"</span>],
+    audience=<span class="s">"api://payments"</span>,
+    required_scopes=[<span class="s">"read:payments"</span>],
+    is_revoked=<span class="k">lambda</span> p: p[<span class="s">"jti"</span>] <span class="k">in</span> revoked_jtis,
+)   <span class="c"># raises ExpiredTokenError, InvalidTokenError, RevokedTokenError, InsufficientScopeError</span>
+
+manager = <span class="s">RefreshManager</span>()
+session = manager.new_session(sub=user.id, days=7)
+stored  = manager.hash_refresh_token(tokens[<span class="s">"refresh_token"</span>])  <span class="c"># sha256 hex, safe to persist</span>
+rotated = manager.rotate(session, session.raw_token)              <span class="c"># same family, new token and jti</span></pre>
   </div>
 
   <div class="dsec p-next">

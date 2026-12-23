@@ -123,26 +123,26 @@ FlexURL is a production URL management platform built around FastAPI, PostgreSQL
 * **Links**: [Live Site](https://flexurl.app) | [Source Code](https://github.com/err0rgod/flexurl)
 
 ### Pastebin
-A no-account paste service in one Go binary.
-Pastebin stores text in a single SQLite file and serves HTML, plain text, and JSON from one process. Custom aliases, a live availability check, per-IP write limits, and a nonce CSP keep a public endpoint small and predictable.
-* **Stack**: Go, Gin, SQLite (WAL), nginx, systemd, GitHub Actions
+A no-account paste service in one Go binary with a cpaste CLI.
+Pastebin stores text in a single SQLite file and serves HTML, plain text, and JSON from one process. Custom aliases, a live availability check, split per-IP write and check limits, and a nonce CSP keep a public endpoint small and predictable. A cpaste CLI ships in Go, Python, and npm.
+* **Stack**: Go, Gin, SQLite (WAL), nginx, systemd, GitHub Actions, CLI (Go/Python/npm)
 * **Features & Architecture**:
   - Single binary with templates and static assets embedded; the same process serves the HTML page, /raw/:id, and JSON API responses.
-  - SQLite with WAL and a 5s busy timeout; unique violations return 409, lock contention 503, and only ErrNoRows returns 404.
-  - 1 MB body cap, 30 writes/min per IP, request timeouts, and a 10s graceful shutdown that finishes in-flight requests before closing the database.
+  - SQLite with WAL and a 5s busy timeout; unique violations return 409, lock contention 503, and only ErrNoRows returns 404. DSN built with url.URL so special path characters are safe.
+  - 1 MB body cap, separate 30/min write and 60/min check limits per IP with expired-entry eviction and Retry-After on 429, plus a 10s graceful shutdown.
   - Per-request-nonce CSP, nosniff, no-referrer, UTF-8 validation, and X-Forwarded-* trusted only from a configured proxy.
-  - GitHub Actions runs the tests (cgo/gcc for SQLite), builds a stripped binary, and deploys it to nginx + systemd.
+  - cpaste set/get/check in Go, Python, and npm with matching behavior; GitHub Actions tests, builds, and deploys with automatic rollback if /health fails.
 * **Links**: [Live Site](https://paste.nirbhay.me) | [Source Code](https://github.com/err0rgod/pastebin)
 
 ### Tokenly-Auth
-Database-agnostic authentication & session management for Python.
-A lightweight security toolkit on PyPI that centralizes password hashing, JWT token lifecycle management, and refresh-token rotation without enforcing any specific database ORM or driver. Includes a reference app and documentation portal.
-* **Stack**: Python, Argon2id, JWT, pytest
+Database-agnostic authentication primitives for Python with zero ORM opinions.
+A lightweight toolkit on PyPI (v3.0.0) that centralizes password hashing, JWT claims and revocation, refresh-token rotation with reuse detection, typed exceptions, OTP, and rate limiting, without enforcing a database driver or framework. Includes a reference app and documentation portal.
+* **Stack**: Python 3.9+, Argon2id (argon2-cffi), PyJWT, pytest
 * **Subsystems & Multi-Repo Architecture**:
-  - **Core Library (`err0rgod/tokenly`)**: Published on PyPI (`tokenly-auth`). Argon2id hashing with brute-force delay protection, JWT access and refresh token pair generation, secure refresh token hash storage, storage-agnostic rate limiting, and `@require_auth` decorators.
-  - **Demo Application & Test Suite (`err0rgod/tokenly-app`)**: FastAPI reference application demonstrating user signup/login, session lifecycle management, token rotation, token blacklisting/revocation, and integration tests.
-  - **Documentation Hub (`err0rgod/tokenly-auth-docs`)**: Architectural docs and implementation guides for integrating Tokenly-Auth into Python web services.
-* **Links**: [PyPI](https://pypi.org/project/tokenly-auth/) | [Library Repo](https://github.com/err0rgod/tokenly) | [Demo App Repo](https://github.com/err0rgod/tokenly-app) | [Docs Repo](https://github.com/err0rgod/tokenly-auth-docs)
+  - **Core Library (`err0rgod/tokenly`)**: Published on PyPI (`tokenly-auth`, v3.0.0). Argon2id hashing with rehash-on-login helpers (`needs_password_rehash`, `verify_and_rehash`), JWTs with issuer/audience/scopes/roles/custom claims and callback revocation, `RefreshManager` rotation with reuse detection, typed `TokenlyError` hierarchy, OTP generation/hashing/verification, `RateLimiter` with `X-RateLimit-*` headers, and PEP 544 storage protocols. 193 tests across Python 3.9–3.13.
+  - **Demo Application & Test Suite (`err0rgod/tokenly-app`)**: FastAPI reference application demonstrating user signup/login, refresh-token rotation with a leeway window for concurrent double-submit, family revocation on replay, and integration tests.
+  - **Documentation Hub (`err0rgod/tokenly-auth-docs` → https://tokenly.nirbhay.me)**: Live documentation site with migration guides and integration examples for Python web services.
+* **Links**: [Docs](https://tokenly.nirbhay.me) | [PyPI](https://pypi.org/project/tokenly-auth/) | [Library Repo](https://github.com/err0rgod/tokenly) | [Demo App Repo](https://github.com/err0rgod/tokenly-app) | [Docs Repo](https://github.com/err0rgod/tokenly-auth-docs)
 
 ### MidAnalyzer
 Browser-based PCAP analysis, without the hosted-tool limits.
