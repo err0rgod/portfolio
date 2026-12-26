@@ -10,6 +10,7 @@ Static personal portfolio for Nirbhay Katiyar (err0rgod), a software developer a
 
 ## Selected work
 
+- Spell - offline-first command companion for terminal tools, grounded cast plans, and shell completion (Go, SQLite FTS5, TUI)
 - ZeroDaily - full-fledged multi-repo tech intelligence app and Inshorts-style news reader (React Native, FastAPI, AWS Bedrock, Cloudflare)
 - Conduit - local-first browser control for AI agents through MCP, a secure daemon, and a Chromium extension
 - FlexURL - URL management platform with analytics, PostgreSQL, Redis, and Snowflake IDs

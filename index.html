@@ -79,6 +79,7 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section class="h-intro">
   <p class="h-lede">Software engineer. I build production backends, serverless systems, and security tooling.</p>
   <ul>
+    <li>Building <a href="https://spell.nirbhay.me" target="_blank" rel="noopener"><b>spell.nirbhay.me</b></a>, an offline-first command companion for terminal tools: <b>12,134</b> grounded spellbook entries, validated cast plans, and shell completion.</li>
     <li>Building <a href="https://zerodaily.in" target="_blank" rel="noopener"><b>zerodaily.in</b></a>, a fully automated tech news platform that turns <b>10,000+ articles a day</b> into short summaries.</li>
     <li><b>Backend &amp; operations engineer at Plany</b> through November 2026. Moved the platform to AWS with zero downtime and cut cloud costs by <b>37%</b>.</li>
     <li>Reported a <b>critical 9.8 RCE</b> in a <b>CNCF project</b>, with valid security disclosures at <b>Spotify</b>, <b>IBM</b>, <b>Lightspark</b>, and <b>1win</b>.</li>
@@ -174,6 +175,15 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section id="projects" class="h-sec">
   <h2>Projects</h2>
   <div class="h-cards">
+    <a class="h-card" href="spell.html">
+      <img src="assets/img/spell.png" alt="spell.nirbhay.me home page" width="880" height="550" loading="lazy">
+      <div class="h-cardbody">
+        <p class="h-cardtitle">Spell <span class="h-status live">Live</span></p>
+        <p>An offline-first command companion for terminal tools. Search 11,997 commands offline, or ask in plain English and get a plan with every tool, command, and flag checked against a SQLite spellbook.</p>
+        <p class="h-stack"><span>Go</span><span>SQLite FTS5</span><span>LLM</span><span>CLI</span><span>TUI</span></p>
+        <span class="h-more">View project <svg><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
     <a class="h-card" href="zerodaily.html">
       <img src="assets/img/zerodaily.webp" alt="zerodaily.in home page" width="880" height="550" loading="lazy">
       <div class="h-cardbody">
@@ -217,10 +227,10 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section id="contributions" class="h-sec">
   <h2>Open source</h2>
   <div class="h-list">
-    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5470" target="_blank" rel="noopener">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5573" target="_blank" rel="noopener">
       <p class="h-rowtitle">TablePro</p>
-      <p>Reworked Linux's Structure tab around a column table (name, type, nullable, default, key) with editable cells and a detail pane for the selected column. Moved the section switcher into the top bar across columns, indexes, foreign keys, options, and SQL, and moved <code>Drop Table…</code> into More Structure Actions. Added widget tests for column edits, read-only connections, and removing the last column.</p>
-      <p class="h-meta">linux · PR #5470 · merged Dec 23, 2026</p>
+      <p>Added core schema diff and sync planning: <code>diff_schemas</code> pairs and compares tables, and <code>plan_schema_sync</code> orders DDL steps while refusing tables a dialect cannot safely change. Tested against SQLite, DuckDB, PostgreSQL, MySQL, MariaDB, and SQL Server.</p>
+      <p class="h-meta">core · schema diff &amp; sync · PR #5573 · merged Dec 26, 2026</p>
     </a>
     <a class="h-row" href="https://github.com/meshery/meshery/pull/24769" target="_blank" rel="noopener">
       <p class="h-rowtitle">Meshery</p>
@@ -291,7 +301,7 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <script src="assets/site.js?v=932088d8"></script>
 <script src="assets/hero.js?v=73bb0a71"></script>
 <script src="assets/live.js?v=7a112f97"></script>
-<script src="assets/cmdk.js?v=d726c390"></script>
+<script src="assets/cmdk.js?v=36b34778"></script>
 <script src="assets/vendor/anime.umd.min.js?v=4.5.0"></script>
 <script src="assets/motion.js?v=2bb5e4ac"></script>
 <script src="assets/sign.js?v=7cfb8dbc"></script>

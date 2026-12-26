@@ -62,6 +62,11 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section id="contributions" class="h-sec p-first">
   <h2>Meshery</h2>
   <div class="h-list">
+    <a class="h-row" href="https://github.com/meshery/meshkit/pull/1396" target="_blank" rel="noopener">
+      <p class="h-rowtitle">MeshKit</p>
+      <p>Fixed OCI layer lifetimes: tarball layer creation now keeps the gzipped archive in memory and hands out fresh readers so layers stay readable after temporary directory cleanup. Extraction rejects images with no layers using a structured error and closes compressed streams after use, with regression tests and a path-traversal check.</p>
+      <p class="h-meta">meshkit oci · PR #1396 · merged Dec 24, 2026</p>
+    </a>
     <a class="h-row" href="https://github.com/meshery/meshkit/pull/1356" target="_blank" rel="noopener">
       <p class="h-rowtitle">MeshKit</p>
       <p>Fixed NATS subscription teardown: each subscription now tracks its callbacks with a context and wait group so <code>Unsubscribe</code> cancels in-flight handlers, releases sends blocked on <code>msgch</code>, and waits for them to finish. Serialized subscribe and teardown under a mutex, made <code>CloseConnection</code> tear down every tracked subscription, and guarded against nil trackers and already-closed connections, with lifecycle and concurrency tests.</p>
@@ -118,6 +123,41 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section class="h-sec">
   <h2>TablePro</h2>
   <div class="h-list">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5578" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added a Server Processes tab to the Linux app for PostgreSQL, MySQL, MariaDB, and SQL Server: live session lists with selectable refresh intervals, picked-session query details, Stop Query, and Terminate Session. It re-reads the list on the acting connection before sending anything so reused session IDs are left alone, turns actions off on read-only connections, and keeps selection and focus stable across refreshes. Moved the shared process rules from the FFI crate into <code>tablepro-session</code> so Linux and Windows use the same checks, with new GTK tests.</p>
+      <p class="h-meta">linux · server processes · PR #5578 · merged Dec 26, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5573" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added core schema comparison and sync planning: <code>diff_schemas</code> pairs tables between a source and target, compares them with <code>ddl::diff_table</code>, and records differences no statement can remove; <code>plan_schema_sync</code> orders steps with their full <code>DdlPlan</code>, dropping foreign keys first and adding them last. Refuses tables a dialect can't safely change, preserves constraint and foreign-key clauses the columns don't express, and includes fixes to Linux and Windows structure-tab edits. Covered by unit, integration, and conformance tests across SQLite, DuckDB, PostgreSQL, MySQL, MariaDB, and SQL Server.</p>
+      <p class="h-meta">core · schema diff &amp; sync · PR #5573 · merged Dec 26, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5577" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added Explain Query for PostgreSQL in the Linux SQL editor: a plan tree with per-step cost or row bars, the costliest step marked, a details pane, and raw JSON. Explain runs through the normal script-run path so Stop, timeouts, history, and Safe Mode apply, and it only ever wraps the first selected statement. Also fixed the Windows FFI prefix bug where <code>EXPLAIN</code> was prepended to a multi-statement selection and the remaining statements could execute.</p>
+      <p class="h-meta">linux · query plans · PR #5577 · merged Dec 26, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5579" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Listed a server's databases as a tree in the Linux sidebar for PostgreSQL and SQL Server: the active database first with its schemas, other databases as closed rows that open beside the connection, system databases hidden behind a preference, and search covering both open and closed databases. Moved the show/order rules into core <code>databases_beside</code> with a new ADR and GTK tests including a 5,000-database server.</p>
+      <p class="h-meta">linux · sidebar · PR #5579 · merged Dec 26, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5574" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added Back Up Database… for SQLite in the Linux app using <code>VACUUM INTO</code> on a separate read-only connection. Encrypted SQLCipher files stay encrypted at the same version, the copy is written beside the destination then renamed atomically so the old backup survives until complete, and paths pointing at the live database, its sidecar files, or open files are refused. Added core <code>backup_to_file</code> and integration tests for encryption, stopping mid-copy, and file-size errors.</p>
+      <p class="h-meta">linux · sqlite backup · PR #5574 · merged Dec 26, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5475" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Staged Drop Table, Truncate Table, Drop Schema, Drop Database, and Drop Keyspace in Linux until Save instead of executing immediately. Extracted catalog-batch ordering into core <code>ddl/catalog_batch</code>, added a per-session pending-changes bar with Preview SQL, Discard, Save, and Stop Saving, plus cancel actions in the sidebar, close/disconnect prompts, and marks on affected rows. Tests cover ordering, cancelling, and failed saves.</p>
+      <p class="h-meta">linux · pending catalog · PR #5475 · merged Dec 24, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5467" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Reorganized Linux menus: a New submenu and Organize section in the connection menu, row actions ahead of column actions in the grid cell menu, and grouped sections across the main, session, and editor menus, with an app.help action opening the docs and updated menu tests.</p>
+      <p class="h-meta">linux · menus · PR #5467 · merged Dec 23, 2026</p>
+    </a>
     <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5470" target="_blank" rel="noopener">
       <p class="h-rowtitle">TablePro</p>
       <p>Reworked Linux's Structure tab around a column table (name, type, nullable, default, key) with editable cells and a detail pane for the selected column. Moved the section switcher into the top bar across columns, indexes, foreign keys, options, and SQL, and moved <code>Drop Table…</code> into More Structure Actions. Added widget tests for column edits, read-only connections, and removing the last column.</p>
@@ -223,16 +263,6 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
       <p>Corrected the contributor guides that still claimed <code>windows/</code> had no <code>changelog.d/</code> directory, pointing them at the app's own changelog fragments.</p>
       <p class="h-meta">docs · PR #5036 · merged Dec 15, 2026</p>
     </a>
-    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5475" target="_blank" rel="noopener">
-      <p class="h-rowtitle">TablePro</p>
-      <p>Staged sidebar Drop Table and Truncate Table until Save instead of executing immediately, extracting the core catalog-batch rules and adding a pending-changes bar with Preview SQL, Discard, and Save plus close/disconnect guards.</p>
-      <p class="h-meta">linux · PR #5475 · open</p>
-    </a>
-    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5467" target="_blank" rel="noopener">
-      <p class="h-rowtitle">TablePro</p>
-      <p>Reorganized Linux menus: a New submenu and Organize section in the connection menu, row actions ahead of column actions in the grid cell menu, and grouped sections across the main, session, and editor menus.</p>
-      <p class="h-meta">linux · PR #5467 · open</p>
-    </a>
   </div>
 </section>
 
@@ -274,7 +304,7 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 </div>
 
 <script src="../assets/site.js?v=932088d8"></script>
-<script src="../assets/cmdk.js?v=d726c390"></script>
+<script src="../assets/cmdk.js?v=36b34778"></script>
 <script src="../assets/vendor/anime.umd.min.js?v=4.5.0"></script>
 <script src="../assets/motion.js?v=2bb5e4ac"></script>
 <script src="../assets/sign.js?v=7cfb8dbc"></script>

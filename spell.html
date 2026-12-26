@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spell - Nirbhay Katiyar</title>
+<meta name="description" content="Spell - an offline-first command companion for terminal tools. 12,134 spellbook entries across 39 tool packs, grounded cast plans with validated flags, and shell completion for bash, zsh, fish, and PowerShell.">
+<link rel="canonical" href="https://nirbhay.me/spell.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spell - Nirbhay Katiyar">
+<meta property="og:description" content="Spell - an offline-first command companion for terminal tools. Run: spell &quot;undo last commit&quot;, or spell cast &quot;create a github release&quot;.">
+<meta property="og:url" content="https://nirbhay.me/spell.html">
+<meta property="og:image" content="https://nirbhay.me/assets/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=dca79290">
+<script>
+try {
+  var t = localStorage.getItem('nk-theme');
+  if (t === 'dark')
+    document.documentElement.classList.add('dark');
+} catch (e) {}
+if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('m-js');
+  setTimeout(function () { if (!window.__mOk) document.documentElement.classList.remove('m-js'); }, 2500);
+}
+</script>
+</head>
+<body class="proj">
+
+<div class="h-col">
+<header class="p-bar">
+  <a class="p-home" href="index.html"><img src="assets/img/avatar.jpg" alt="" width="28" height="28">Nirbhay Katiyar</a>
+  <div class="h-tools">
+    <button class="h-k" id="kOpen" type="button" aria-label="Open command palette"><kbd>Ctrl K</kbd></button>
+    <button class="theme-sw" id="themeSw" type="button" aria-label="Switch color theme"></button>
+  </div>
+</header>
+
+<div class="dhead">
+  <div class="wrap">
+    <a class="back" href="index.html#projects">← Work</a>
+    <h1>Spell <span class="g">Terminal commands, without the guessing</span></h1>
+    <p class="tagline">An offline-first command companion for terminal tools. Search 11,997 commands offline, or ask in plain English and get a plan where every tool, command, and flag is checked against a generated SQLite spellbook before you confirm it.</p>
+    <div class="dlinks">
+      <a class="btn solid" href="https://spell.nirbhay.me" target="_blank" rel="noopener">spell.nirbhay.me ↗</a>
+      <a class="btn line" href="https://github.com/spell-cli/spell" target="_blank" rel="noopener">cli repo</a>
+      <a class="btn line" href="https://github.com/spell-cli/spellweb" target="_blank" rel="noopener">server repo</a>
+      <a class="btn line" href="https://spell.nirbhay.me/install" target="_blank" rel="noopener">install ↗</a>
+      <a class="btn line" href="https://spell.nirbhay.me/docs" target="_blank" rel="noopener">docs ↗</a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ NUMBERS ============ -->
+  <div class="dsec">
+    <h2>Numbers</h2>
+    <p class="dsub">Grounded in a generated spellbook, not a model's memory</p>
+    <div class="statboxes">
+      <div class="sbox"><div class="n">12,134</div><div class="l">SPELLBOOK ENTRIES<br>across 39 tool packs</div></div>
+      <div class="sbox b"><div class="n">11,997</div><div class="l">COMMANDS SEARCHABLE OFFLINE<br>zero network calls</div></div>
+      <div class="sbox p"><div class="n">39</div><div class="l">TOOL PACKS<br>built from pinned CLI fixtures</div></div>
+      <div class="sbox a"><div class="n">4</div><div class="l">SHELLS<br>bash, zsh, fish, PowerShell</div></div>
+      <div class="sbox"><div class="n">v1.10.0</div><div class="l">CURRENT RELEASE<br>self-updating binary and packs</div></div>
+      <div class="sbox b"><div class="n">3</div><div class="l">OSES<br>Linux, macOS, Windows · amd64 + arm64</div></div>
+      <div class="sbox p"><div class="n">0</div><div class="l">CGO DEPENDENCIES<br>pure-Go SQLite, static builds</div></div>
+      <div class="sbox a"><div class="n">MIT</div><div class="l">LICENSE<br>open source under spell-cli</div></div>
+    </div>
+  </div>
+
+  <!-- ============ DETAILS ============ -->
+  <div class="dsec">
+    <h2>Details</h2>
+    <p class="dsub">The spellbook is the single source of truth</p>
+    <ul class="feat">
+      <li><b>Grounded in a generated spellbook</b> - every command, flag, and example comes from per-tool SQLite databases built offline by 40 per-tool indexers from pinned CLI help. <code>git</code> and <code>curl</code> ship embedded in the binary; the rest install on demand with <code>spell add &lt;tool&gt;</code>. Nothing is invented.</li>
+      <li><b>Offline deterministic search</b> - FTS5 BM25 candidates from every installed pack are rescored together in Go on command path, tool name, summary, flags, and intent. A merged vocabulary table enables bounded typo correction, and an intent lexicon maps natural words to command concepts. Search, lookup, and completion never call the network or an LLM.</li>
+      <li><b>Grounded cast proposals</b> - <code>spell cast</code> retrieves up to 30 relevant entries under a 64 KB context budget, asks an OpenAI-compatible model for a JSON proposal, then re-resolves every proposed argv against the spellbook. Any unknown tool, command, flag, or unretrieved entry rejects the proposal; steps with <code>&lt;placeholders&gt;</code> are shown but blocked from running.</li>
+      <li><b>Guarded execution</b> - proposed steps are shown with explanations and confirmed before running. Commands execute directly as argv, never through a shell. Destructive steps require typed confirmation, and <code>--yes</code> never bypasses the destructive guard without <code>--allow-destructive</code>.</li>
+      <li><b>Shell completion everywhere</b> - bash cycles completions on Tab and Shift-Tab, zsh gets native completion plus optional live zsh-autocomplete suggestions, fish completes offline, and PowerShell 7.2+ gets a live dropdown or ghost text from the bundled <code>SpellPredictor</code> module. A Bubble Tea TUI shares the same completion engine.</li>
+      <li><b>Self-updating and verified</b> - <code>spell update</code> moves the binary to the latest release and refreshes installed packs; <code>--upgrade</code> only moves forward and <code>--downgrade</code> requires an explicit version. Pack installs verify SHA-256, declared size, schema version, and a single advertised tool before an atomic write.</li>
+      <li><b>Hosted cast with no API key</b> - <code>spell cast</code> defaults to <code>spell.nirbhay.me</code>, a Go companion server (<code>spellweb</code>) that keeps the provider key server-side, retries once with a fallback model, and enforces per-token quotas, per-minute limits, an anonymous daily cap, an audit log, and secret-redacted telemetry. Setting <code>SPELL_LLM_API_KEY</code> switches to direct mode with your own provider.</li>
+      <li><b>Web app on Cloudflare Pages</b> - the public site is generated by a Go command and served from Cloudflare Pages, with Pages Functions proxying <code>/api/*</code>, <code>/v1/*</code>, <code>/admin/*</code>, and <code>/healthz</code> to the Go server on the VPS, which stays the only source of spellbook data, cast, quotas, and audit.</li>
+    </ul>
+  </div>
+
+  <!-- ============ CODE ============ -->
+  <div class="dsec">
+    <h2>In use</h2>
+    <p class="dsub">Offline lookup, grounded plans, or a quick install</p>
+    <pre class="code"><span class="c"># offline deterministic search and command anatomy</span>
+spell <span class="s">"undo last commit"</span>
+spell git commit --amend
+
+<span class="c"># a grounded plan: every tool, command, and flag checked against the spellbook</span>
+spell cast <span class="s">"create an ec2 instance and attach an elastic ip"</span>
+spell cast <span class="s">"rollback the deploy"</span> -r      <span class="c"># show, confirm, then run safely</span>
+spell                                       <span class="c"># interactive TUI with live suggestions</span>
+
+<span class="c"># packs and self-update</span>
+spell add gh docker kubectl terraform
+spell update</pre>
+  </div>
+
+  <div class="dsec p-next">
+    <div class="dlinks">
+      <a class="btn line" href="index.html#projects">All work</a>
+      <a class="btn line" href="projects.html">Projects</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="h-foot">
+  <span>© 2026 Nirbhay Katiyar · Noida</span>
+  <a href="index.html">Home</a>
+</footer>
+</div>
+
+<script src="assets/site.js?v=932088d8"></script>
+<script src="assets/cmdk.js?v=36b34778"></script>
+<script src="assets/vendor/anime.umd.min.js?v=4.5.0"></script>
+<script src="assets/motion.js?v=2bb5e4ac"></script>
+<script src="assets/sign.js?v=7cfb8dbc"></script>
+<script src="assets/pet.js?v=a736d54f"></script>
+</body>
+</html>

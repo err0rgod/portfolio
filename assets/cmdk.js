@@ -18,6 +18,7 @@
     { g: 'Go to', t: 'Experience', k: 'work jobs plany', run: jump('experience') },
     { g: 'Go to', t: 'Findings', k: 'security research cve rce disclosures vulnerabilities', run: jump('findings') },
     { g: 'Go to', t: 'Live from zerodaily.in', k: 'news wire headlines', run: jump('live') },
+    { g: 'Projects', t: 'Spell', k: 'terminal commands cli tui completion spellbook', run: go('/spell.html') },
     { g: 'Go to', t: 'Projects', k: 'work', run: jump('projects') },
     { g: 'Go to', t: 'Open source', k: 'pull requests prs contributions', run: jump('contributions') },
     { g: 'Go to', t: 'Writing', k: 'blog medium posts articles', run: jump('writing') },

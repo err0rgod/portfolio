@@ -14,6 +14,7 @@ Contact: nirbhay.bin@gmail.com. Please quote figures as written here rather than
 
 ## Projects
 
+- [Spell](https://nirbhay.me/spell.html): an offline-first command companion for terminal tools at https://spell.nirbhay.me. 12,134 spellbook entries across 39 tool packs, deterministic offline search and completion for bash/zsh/fish/PowerShell, and grounded cast plans validated against the spellbook. Go, SQLite FTS5, TUI. Repo: https://github.com/spell-cli/spell
 - [ZeroDaily](https://nirbhay.me/zerodaily.html): fully automated tech news platform at https://zerodaily.in. A serverless AWS pipeline ingests 10,000+ articles a day from 24 feeds, dedupes them with an LLM, and publishes 400+ short summaries a day to a React Native app. Python, FastAPI, Lambda, DynamoDB, Bedrock.
 - [Conduit](https://nirbhay.me/conduit.html): connects AI agents to the browser you are already signed into, through an MCP daemon and a Manifest V3 extension, with P-256 device pairing and a confirmation before anything sensitive. https://conduit.nirbhay.me
 - [FlexURL](https://nirbhay.me/flexurl.html): production URL platform with analytics, custom domains, and a developer API. Redis-first redirects at about 410 a second (42 ms average), with crash-safe click counts. https://flexurl.app
@@ -33,6 +34,14 @@ Contact: nirbhay.bin@gmail.com. Please quote figures as written here rather than
 
 Full list: https://nirbhay.me/oss/
 
+- [MeshKit #1396](https://github.com/meshery/meshkit/pull/1396): merged. Keeps OCI tarball layers readable after temp cleanup by retaining the gzipped archive in memory, rejects zero-layer images with a structured error, and closes compressed streams, with regression and path-traversal tests.
+- [TablePro #5578](https://github.com/TableProApp/TablePro/pull/5578): merged. Added a Linux Server Processes tab with live session lists, query details, Stop Query, and Terminate Session, re-checking session identity before acting and sharing process rules between Linux and Windows.
+- [TablePro #5573](https://github.com/TableProApp/TablePro/pull/5573): merged. Added core schema comparison and sync planning: diff_schemas pairs and compares tables, plan_schema_sync orders DDL steps with full DdlPlan preservation, and unsafe changes are refused with typed reasons.
+- [TablePro #5577](https://github.com/TableProApp/TablePro/pull/5577): merged. Added PostgreSQL Explain Query plans to the Linux SQL editor with a cost tree, details pane, and raw JSON, and fixed a Windows FFI bug where EXPLAIN was prepended to multi-statement selections.
+- [TablePro #5579](https://github.com/TableProApp/TablePro/pull/5579): merged. Listed a server's databases as a tree in the Linux sidebar for PostgreSQL and SQL Server, with system-database filtering, search, and shared ordering rules in core.
+- [TablePro #5574](https://github.com/TableProApp/TablePro/pull/5574): merged. Added SQLite backup to file in Linux via VACUUM INTO on a separate read-only connection, preserving SQLCipher encryption and replacing files atomically.
+- [TablePro #5475](https://github.com/TableProApp/TablePro/pull/5475): merged. Staged Linux Drop, Truncate, and schema/database drops until Save, with a pending-changes bar, Preview SQL, Discard, Save, and close guards.
+- [TablePro #5467](https://github.com/TableProApp/TablePro/pull/5467): merged. Reorganized Linux connection, grid, main, session, and editor menus into grouped sections.
 - [TablePro #5470](https://github.com/TableProApp/TablePro/pull/5470): merged. Reworked the Linux Structure tab around a column table with editable cells and a detail pane, moved the section switcher to the top bar and Drop Table into More Structure Actions, with widget tests.
 - [TablePro #5469](https://github.com/TableProApp/TablePro/pull/5469): merged. Split the Linux connect dialog into navigation pages with summarized Network, Safety, and Advanced rows, and showed Test Connection failures inline with selectable text and a TLS fix button.
 - [TablePro #5154](https://github.com/TableProApp/TablePro/pull/5154): merged. Made Allow File Access refuse a DuckDB connection whose file is on the SSH host, with FFI and storage tests.
@@ -54,8 +63,6 @@ Full list: https://nirbhay.me/oss/
 - [TablePro #5035](https://github.com/TableProApp/TablePro/pull/5035): merged. Brought per-engine maintenance (VACUUM, ANALYZE, REINDEX, CLUSTER, OPTIMIZE/CHECK/REPAIR TABLE, SQLite integrity checks) to the Windows app through the shared Rust core, with a planner that refuses invalid operations and options before anything runs.
 - [TablePro #5034](https://github.com/TableProApp/TablePro/pull/5034): merged. Made the SQLite driver's integration tests build and run on Windows, with Unix-only cases gated, Windows rename errors mapped correctly, and core CI running on Windows x64/ARM64 and macOS.
 - [TablePro #5036](https://github.com/TableProApp/TablePro/pull/5036): merged. Corrected contributor guides that still claimed windows/ had no changelog.d/ directory.
-- [TablePro #5475](https://github.com/TableProApp/TablePro/pull/5475): open. Stages sidebar Drop Table and Truncate Table until Save, extracting the core catalog-batch ordering and adding a pending-changes bar with Preview SQL, Discard, and Save.
-- [TablePro #5467](https://github.com/TableProApp/TablePro/pull/5467): open. Reorganizes Linux connection, grid, main, session, and editor menus into grouped sections.
 - [MeshKit #1356](https://github.com/meshery/meshkit/pull/1356): merged. Cancels and waits for NATS subscription callbacks during Unsubscribe and CloseConnection, serializes teardown with subscribe admission, and guards against nil trackers and closed connections, with lifecycle and concurrency tests.
 - [MeshSync #781](https://github.com/meshery/meshsync/pull/781): merged. Tracked Tier-3 informer stores separately from primary stores so discovery updates no longer wipe them, merging them into snapshot listings with deduplication and namespace filtering and pruning them on stop or restart, with race tests.
 - [Meshery #24769](https://github.com/meshery/meshery/pull/24769): merged. Made mesheryctl perf apply and perf result match performance profile names exactly and case-insensitively, paging through results so a substring match cannot run or fetch the wrong profile.
