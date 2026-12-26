@@ -88,15 +88,6 @@ Bug bounty · 12 mos · responsible disclosure for IBM, Spotify, Lightspark, and
 
 ## Projects
 
-### Spell
-An offline-first command companion for terminal tools: 12,134 spellbook entries across 39 tool packs, grounded cast plans, and shell completion for bash, zsh, fish, and PowerShell.
-Spell is a pure-Go CLI, TUI, and hosted Go server (spellweb) built around a generated SQLite FTS5 spellbook. Search, lookup, and completion never call the network or an LLM; grounded cast proposals are validated against the spellbook before display or execution.
-* **Stack**: Go, pure-Go SQLite (FTS5), Bubble Tea TUI, OpenAI-compatible LLM, Cloudflare Pages, GitHub Actions
-* **Subsystems & Multi-Repo Architecture**:
-  - **CLI, TUI, and Cast (`spell-cli/spell`, v1.10.0)**: 39 tool packs and 12,134 entries, 40 per-tool indexers, deterministic FTS5 BM25 plus Go rescoring, intent lexicon, bounded typo correction, grounded `spell cast`, guarded argv execution, shell completion for four shells, self-update, and six OS/arch release targets.
-  - **Hosted Companion Server (`spell-cli/spellweb`)**: web app and cast proxy on https://spell.nirbhay.me with server-held provider keys, fallback model retry, per-token quotas, rate limits, anonymous daily cap, audit log, and redacted telemetry. Frontend on Cloudflare Pages with Functions proxying API routes to the Go server.
-* **Links**: [Live Site](https://spell.nirbhay.me) | [CLI Repo](https://github.com/spell-cli/spell) | [Server Repo](https://github.com/spell-cli/spellweb) | [Install](https://spell.nirbhay.me/install) | [Docs](https://spell.nirbhay.me/docs)
-
 ### ZeroDaily
 Autonomous tech intelligence platform & Inshorts-style news reader built on a multi-repo distributed architecture.
 ZeroDaily is a full-fledged tech intelligence ecosystem delivering 60-word roasted summaries across 7 technical and financial domains. The platform is decoupled into four dedicated subsystems: an offline-first mobile app client, a serverless REST & push notification backend, an autonomous LLM ingestion and media engine, and an edge-deployed web showcase with dynamic release resolution.
@@ -107,6 +98,15 @@ ZeroDaily is a full-fledged tech intelligence ecosystem delivering 60-word roast
   - **Ingestion & Roasting Engine (`err0rgod/bot1`)**: Containerized Python 3.12 AWS Lambda pipeline triggered every 3 hours by EventBridge across 24+ feeds. Semantic LLM deduplication with AWS Bedrock DeepSeek v3.2 to eliminate ~75% of redundant fetches before extraction. Multi-tier scraping (cloudscraper + Firecrawl), XML prompt-injection sandboxing, zero-trust chunked media pipeline with SSRF guards and WebP optimization to S3, and automated 06:00 UTC executive morning digest with GB-seconds telemetry via Resend.
   - **Web Showcase & Release Portal (`err0rgod/zerodaily-web`)**: Minimalist Vite-powered SPA deployed to Cloudflare Pages edge. Dynamically resolves GitHub Releases API metadata to redirect (/apk, /download) directly to the latest production Android APK with interactive 60-word roast previews across 7 domains.
 * **Links**: [Live Site](https://zerodaily.in) | [Download APK](https://zerodaily.in/apk) | [App Repo](https://github.com/err0rgod/zerodaily-app) | [Backend Repo](https://github.com/err0rgod/zerodaily) | [Web Repo](https://github.com/err0rgod/zerodaily-web) | [Scraper Repo](https://github.com/err0rgod/bot1)
+
+### Spell
+An offline-first command companion for terminal tools: 12,134 spellbook entries across 39 tool packs, grounded cast plans, and shell completion for bash, zsh, fish, and PowerShell.
+Spell is a pure-Go CLI, TUI, and hosted Go server (spellweb) built around a generated SQLite FTS5 spellbook. Search, lookup, and completion never call the network or an LLM; grounded cast proposals are validated against the spellbook before display or execution.
+* **Stack**: Go, pure-Go SQLite (FTS5), Bubble Tea TUI, OpenAI-compatible LLM, Cloudflare Pages, GitHub Actions
+* **Subsystems & Multi-Repo Architecture**:
+  - **CLI, TUI, and Cast (`spell-cli/spell`, v1.10.0)**: 39 tool packs and 12,134 entries, 40 per-tool indexers, deterministic FTS5 BM25 plus Go rescoring, intent lexicon, bounded typo correction, grounded `spell cast`, guarded argv execution, shell completion for four shells, self-update, and six OS/arch release targets.
+  - **Hosted Companion Server (`spell-cli/spellweb`)**: web app and cast proxy on https://spell.nirbhay.me with server-held provider keys, fallback model retry, per-token quotas, rate limits, anonymous daily cap, audit log, and redacted telemetry. Frontend on Cloudflare Pages with Functions proxying API routes to the Go server.
+* **Links**: [Live Site](https://spell.nirbhay.me) | [CLI Repo](https://github.com/spell-cli/spell) | [Server Repo](https://github.com/spell-cli/spellweb) | [Install](https://spell.nirbhay.me/install) | [Docs](https://spell.nirbhay.me/docs)
 
 ### Conduit
 A local-first, security-conscious bridge between AI agents and a real browser.
