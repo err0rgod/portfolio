@@ -34,6 +34,20 @@ Contact: nirbhay.bin@gmail.com. Please quote figures as written here rather than
 
 Full list: https://nirbhay.me/oss/
 
+- [MeshKit #1405](https://github.com/meshery/meshkit/pull/1405): merged. Hardens controller status reporting for Meshery Operator and MeshSync with mutex-protected reads and writes, protection against an in-flight lookup overwriting Undeployed, nil-safe Kubernetes and operator clients, explicit pod/deployment/API error states, and race tests.
+- [TablePro #5705](https://github.com/TableProApp/TablePro/pull/5705): merged. Shares libSQL and Turso connections between Mac, Linux, and Windows through sync and import, with sealed tokens, full TLS for libsql:// and https://, and unsafe URLs refused.
+- [TablePro #5703](https://github.com/TableProApp/TablePro/pull/5703): merged. Explains why Team Library edits wait when an owner changes the team key, reporting RestartHeld or KeyStopped from TeamBook with unchanged certificates and pins.
+- [TablePro #5702](https://github.com/TableProApp/TablePro/pull/5702): merged. Makes ClickHouse tabs track session-held objects and settings, say what a lost connection took, and reconnect when nothing was held.
+- [TablePro #5700](https://github.com/TableProApp/TablePro/pull/5700): merged. Shows server uptime and a PostgreSQL lock-waits view in the Linux Server Processes tab, reading locks only while visible and keeping selection across refreshes.
+- [TablePro #5699](https://github.com/TableProApp/TablePro/pull/5699): merged. Makes a stopped SQLite backup wait for its flushed copy to be removed before answering.
+- [TablePro #5698](https://github.com/TableProApp/TablePro/pull/5698): merged. Fixes sideways Shift+wheel scrolling on Windows by snapping the final half-pixel so the ScrollViewer never ignores the last move.
+- [TablePro #5697](https://github.com/TableProApp/TablePro/pull/5697): merged. Stops Windows tests from reading connections.json while the app saves, avoiding blocked saves.
+- [TablePro #5696](https://github.com/TableProApp/TablePro/pull/5696): merged. Reports every unhandled XAML exception in WinUI test failures instead of only the first.
+- [TablePro #5665](https://github.com/TableProApp/TablePro/pull/5665): merged. Tells a Linux query tab once what its replaced connection lost (without values or names) and holds the next statement until the message is shown.
+- [TablePro #5664](https://github.com/TableProApp/TablePro/pull/5664): merged. Adds core reads for PostgreSQL lock waits and server uptime, aligned with existing ServerProcess IDs.
+- [TablePro #5663](https://github.com/TableProApp/TablePro/pull/5663): merged. Keeps imported connections with unknown TLS modes strict across macOS, iOS, Linux, and Windows, with accurate import notes.
+- [TablePro #5662](https://github.com/TableProApp/TablePro/pull/5662): merged. Enables editing query results on CockroachDB in Linux and Windows.
+- [TablePro #5661](https://github.com/TableProApp/TablePro/pull/5661): merged. Adds CockroachDB query plan support to Explain Query and Explain Plan with a parser for its text output.
 - [MeshKit #1396](https://github.com/meshery/meshkit/pull/1396): merged. Keeps OCI tarball layers readable after temp cleanup by retaining the gzipped archive in memory, rejects zero-layer images with a structured error, and closes compressed streams, with regression and path-traversal tests.
 - [TablePro #5578](https://github.com/TableProApp/TablePro/pull/5578): merged. Added a Linux Server Processes tab with live session lists, query details, Stop Query, and Terminate Session, re-checking session identity before acting and sharing process rules between Linux and Windows.
 - [TablePro #5573](https://github.com/TableProApp/TablePro/pull/5573): merged. Added core schema comparison and sync planning: diff_schemas pairs and compares tables, plan_schema_sync orders DDL steps with full DdlPlan preservation, and unsafe changes are refused with typed reasons.

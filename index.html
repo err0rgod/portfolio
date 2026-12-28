@@ -223,6 +223,16 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
       <p>Added core schema diff and sync planning: <code>diff_schemas</code> pairs and compares tables, and <code>plan_schema_sync</code> orders DDL steps while refusing tables a dialect cannot safely change. Tested against SQLite, DuckDB, PostgreSQL, MySQL, MariaDB, and SQL Server.</p>
       <p class="h-meta">core · schema diff &amp; sync · PR #5573 · merged Dec 26, 2026</p>
     </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5661" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Explain Query on Linux and Explain Plan on Windows now work on CockroachDB, with a parser for its <code>EXPLAIN</code> and <code>EXPLAIN ANALYZE</code> text and a shared session-level explain variants list.</p>
+      <p class="h-meta">core · CockroachDB plans · PR #5661 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshkit/pull/1405" target="_blank" rel="noopener">
+      <p class="h-rowtitle">MeshKit</p>
+      <p>Hardened controller status reporting for Meshery Operator and MeshSync with mutex-protected reads and writes, nil-safe Kubernetes discovery, explicit pod/deployment/API error states, and race-detector tests.</p>
+      <p class="h-meta">meshkit controllers · PR #1405 · merged Dec 28, 2026</p>
+    </a>
     <a class="h-row" href="https://github.com/meshery/meshery/pull/24769" target="_blank" rel="noopener">
       <p class="h-rowtitle">Meshery</p>
       <p>Made <code>mesheryctl perf apply</code> and <code>perf result</code> match performance profile names exactly and case-insensitively, paging through results so a substring match can't run or fetch the wrong profile. Added regression tests.</p>

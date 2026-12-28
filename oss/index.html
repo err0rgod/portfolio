@@ -62,6 +62,11 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section id="contributions" class="h-sec p-first">
   <h2>Meshery</h2>
   <div class="h-list">
+    <a class="h-row" href="https://github.com/meshery/meshkit/pull/1405" target="_blank" rel="noopener">
+      <p class="h-rowtitle">MeshKit</p>
+      <p>Hardened controller status reporting: mutex-protected reads and writes for Meshery Operator and MeshSync, protection against an in-flight operator lookup overwriting a newer <code>Undeployed</code> state, nil-safe MeshSync discovery when the Kubernetes or operator client is unavailable, and explicit pod, deployment, and API error states, with race-detector tests.</p>
+      <p class="h-meta">meshkit controllers · PR #1405 · merged Dec 28, 2026</p>
+    </a>
     <a class="h-row" href="https://github.com/meshery/meshkit/pull/1396" target="_blank" rel="noopener">
       <p class="h-rowtitle">MeshKit</p>
       <p>Fixed OCI layer lifetimes: tarball layer creation now keeps the gzipped archive in memory and hands out fresh readers so layers stay readable after temporary directory cleanup. Extraction rejects images with no layers using a structured error and closes compressed streams after use, with regression tests and a path-traversal check.</p>
@@ -123,6 +128,71 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section class="h-sec">
   <h2>TablePro</h2>
   <div class="h-list">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5705" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Shared libSQL and Turso connections between the Mac and the Linux and Windows apps through team sync and import. The record keeps its own connection values across pulls and pushes, the token stays sealed to the record's type, host, port, TLS mode, and fields, <code>libsql://</code> and <code>https://</code> always enforce full TLS verification, and local files, missing URLs, or URLs with paths, parameters, logins, or other schemes are refused instead of dialed.</p>
+      <p class="h-meta">core · sync &amp; import · PR #5705 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5703" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Explained why Team Library edits wait after an owner resets their account keys and changes the team key. A member who hasn't accepted the owner's new key now sees <code>RestartHeld</code> or <code>KeyStopped</code> from <code>TeamBook</code> instead of reading <code>Ready</code>, while the existing certificates, pins, and step logic stay unchanged.</p>
+      <p class="h-meta">core sync · PR #5703 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5702" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>ClickHouse query tabs now know what the session holds (temporary objects, <code>SET</code>/<code>SET ROLE</code>/<code>EXECUTE AS</code> settings) and say what a lost connection took with it. A tab that set nothing up reconnects and keeps its <code>USE</code> database instead of failing with a closed connection, while tabs holding state or an open transaction are still told the session is gone.</p>
+      <p class="h-meta">core · ClickHouse session · PR #5702 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5700" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Server Processes on Linux now shows server uptime and adds a Processes/Locks switcher for PostgreSQL: lock waits show which sessions wait on whom, on which table, in which mode, for how long, and with the selected query below. Lock reads run only while Locks is visible, and selection and keyboard focus survive refreshes.</p>
+      <p class="h-meta">linux · server processes · PR #5700 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5699" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Fixed a SQLite backup edge case: stopping a backup while its finished copy is being flushed now answers only once that copy is gone, waiting up to 30 seconds past the cancel grace instead of leaving a hidden <code>.tmp</code> behind on Windows.</p>
+      <p class="h-meta">core sqlite · backup · PR #5699 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5698" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Fixed sideways Shift+wheel scrolling on Windows: a turn that landed within about 0.001 px of its end was ignored by the <code>ScrollViewer</code>, leaving columns a pixel short. <code>GridWheel.Position</code> now snaps the final half-pixel, with a regression test.</p>
+      <p class="h-meta">windows · grid scrolling · PR #5698 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5697" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Stopped flaky Windows tests from holding <code>connections.json</code> open while the app saved, which made saves fail on Windows. The color and group tests now read the file only after a save has changed it, and wait for the whole menu to close.</p>
+      <p class="h-meta">windows · test stability · PR #5697 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5696" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>WinUI test failures now report every unhandled XAML exception with its message, exception, and stack trace, instead of only the first, so tests can show two failures at once.</p>
+      <p class="h-meta">windows · tests · PR #5696 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5665" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>When a Linux query tab's connection is replaced, the tab now says once what went with it: temporary tables, session settings, user variables, prepared statements, held cursors, session locks, or <code>LISTEN</code>, naming only the kinds and never a value or object name. The statement isn't sent to the new connection until that message is shown, and the script runner tracks the session state through a <code>SessionHold</code>.</p>
+      <p class="h-meta">linux · session state · PR #5665 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5664" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added core reads for PostgreSQL lock waits and server uptime: <code>server_lock_waits</code> lists waiting sessions with their blocker, table, mode, wait duration, user, database, and statement, and <code>server_uptime_seconds</code> reports how long the server has been up. Blocker IDs line up with the existing <code>ServerProcess</code> list, and prepared transactions are named explicitly.</p>
+      <p class="h-meta">core · postgres locks · PR #5664 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5663" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Imported connections whose TLS mode is unknown now start with certificate verification on, or with the engine's strictest mode, across macOS, iOS, Linux, and Windows. The import note names the mode actually applied, and MySQL Workbench, DataGrip, Navicat, <code>.tablepro</code> files, and team copies no longer silently fall back to weaker TLS.</p>
+      <p class="h-meta">connections · TLS · PR #5663 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5662" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Enabled editing query results on CockroachDB in Linux and Windows. The driver resolves a one-table <code>SELECT</code> result to its table by name without PostgreSQL's <code>pg_locks</code> check, which CockroachDB leaves empty, while keeping the existing protection against same-named tables created mid-cursor on PostgreSQL.</p>
+      <p class="h-meta">core · CockroachDB results · PR #5662 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5661" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Explain Query on Linux and Explain Plan on Windows now work on CockroachDB. Dialects and sessions expose their own explain variants, a parser for CockroachDB's <code>EXPLAIN</code> and <code>EXPLAIN ANALYZE</code> text reads durations, index advice, and step costs, and the Mac reads CockroachDB plans through the same parser as PostgreSQL.</p>
+      <p class="h-meta">core · CockroachDB plans · PR #5661 · merged Dec 27, 2026</p>
+    </a>
     <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5578" target="_blank" rel="noopener">
       <p class="h-rowtitle">TablePro</p>
       <p>Added a Server Processes tab to the Linux app for PostgreSQL, MySQL, MariaDB, and SQL Server: live session lists with selectable refresh intervals, picked-session query details, Stop Query, and Terminate Session. It re-reads the list on the acting connection before sending anything so reused session IDs are left alone, turns actions off on read-only connections, and keeps selection and focus stable across refreshes. Moved the shared process rules from the FFI crate into <code>tablepro-session</code> so Linux and Windows use the same checks, with new GTK tests.</p>
