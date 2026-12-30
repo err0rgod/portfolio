@@ -83,7 +83,7 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
     <li>Building <a href="https://spell.nirbhay.me" target="_blank" rel="noopener"><b>spell.nirbhay.me</b></a>, an offline-first command companion for terminal tools: <b>12,134</b> grounded spellbook entries, validated cast plans, and shell completion.</li>
     <li><b>Backend &amp; operations engineer at Plany</b> through November 2026. Moved the platform to AWS with zero downtime and cut cloud costs by <b>37%</b>.</li>
     <li>Reported a <b>critical 9.8 RCE</b> in a <b>CNCF project</b>, with valid security disclosures at <b>Spotify</b>, <b>IBM</b>, <b>Lightspark</b>, and <b>1win</b>.</li>
-    <li>Merged PRs in <b>TablePro</b>, <b>Meshery</b>, <b>MeshKit</b>, <b>MeshSync</b>, <b>LibrePhotos</b>, <b>Glaze</b>, and <b>Flexget</b>.</li>
+    <li>Merged PRs in <b>TablePro</b>, <b>Meshery</b>, <b>MeshKit</b>, <b>MeshSync</b>, <b>ARTEX</b>, <b>Moltskin</b>, <b>LibrePhotos</b>, <b>Glaze</b>, and <b>Flexget</b>.</li>
   </ul>
   <div class="h-cta">
     <a class="h-btn solid" href="mailto:nirbhay.bin@gmail.com"><svg><use href="#i-mail"/></svg>Send an email</a>
@@ -223,10 +223,10 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
       <p>Added core schema diff and sync planning: <code>diff_schemas</code> pairs and compares tables, and <code>plan_schema_sync</code> orders DDL steps while refusing tables a dialect cannot safely change. Tested against SQLite, DuckDB, PostgreSQL, MySQL, MariaDB, and SQL Server.</p>
       <p class="h-meta">core · schema diff &amp; sync · PR #5573 · merged Dec 26, 2026</p>
     </a>
-    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5661" target="_blank" rel="noopener">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5808" target="_blank" rel="noopener">
       <p class="h-rowtitle">TablePro</p>
-      <p>Explain Query on Linux and Explain Plan on Windows now work on CockroachDB, with a parser for its <code>EXPLAIN</code> and <code>EXPLAIN ANALYZE</code> text and a shared session-level explain variants list.</p>
-      <p class="h-meta">core · CockroachDB plans · PR #5661 · merged Dec 27, 2026</p>
+      <p>Added core schema loading and comparison: <code>load_schema</code> reads two schemas' tables in name order, and <code>compare_schemas</code> returns the diff and sync plan as a read-only operation between compatible engines.</p>
+      <p class="h-meta">core · schema compare · PR #5808 · merged Dec 30, 2026</p>
     </a>
     <a class="h-row" href="https://github.com/meshery/meshkit/pull/1405" target="_blank" rel="noopener">
       <p class="h-rowtitle">MeshKit</p>
@@ -247,6 +247,16 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
       <p class="h-rowtitle">LibrePhotos</p>
       <p>Added a "Without Location" view for every photo missing GPS data, with tests across the Django API, the shared API client, and the React frontend.</p>
       <p class="h-meta">8.1k★ self-hosted photo manager</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2515" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Defaulted plain <code>openai</code> Chat Completions to <code>gpt-6-luna</code> with appropriate reasoning and token defaults, while keeping custom gateways on the old fallback and adding a profile-form sentinel for unset values.</p>
+      <p class="h-meta">agent · model defaults · PR #2515 · merged Dec 29, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/yushui2022/Moltskin-Browser/pull/218" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Moltskin</p>
+      <p>Added offline Windows tests for <code>.cmd</code> CLI wrappers, skill installation without symlink privileges, and HKCU user PATH setup in <code>install-skills</code>.</p>
+      <p class="h-meta">windows · installer tests · PR #218 · merged Dec 29, 2026</p>
     </a>
   </div>
   <p class="h-all"><a class="h-btn" href="oss/">All contributions <svg><use href="#i-arrow"/></svg></a></p>

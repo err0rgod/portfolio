@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Open source - Nirbhay Katiyar</title>
-<meta name="description" content="Merged and open pull requests by Nirbhay Katiyar in TablePro, Meshery, MeshKit, MeshSync, LibrePhotos, Glaze, and Flexget.">
+<meta name="description" content="Merged and open pull requests by Nirbhay Katiyar in TablePro, the Meshery ecosystem, ARTEX, Moltskin, LibrePhotos, Glaze, and Flexget.">
 <link rel="canonical" href="https://nirbhay.me/oss/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Open source - Nirbhay Katiyar">
-<meta property="og:description" content="Merged and open pull requests by Nirbhay Katiyar in TablePro, Meshery, MeshKit, MeshSync, LibrePhotos, Glaze, and Flexget.">
+<meta property="og:description" content="Merged and open pull requests by Nirbhay Katiyar in TablePro, the Meshery ecosystem, ARTEX, Moltskin, LibrePhotos, Glaze, and Flexget.">
 <meta property="og:url" content="https://nirbhay.me/oss/">
 <meta property="og:image" content="https://nirbhay.me/assets/og.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -59,75 +59,60 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
   <p class="tagline">Merged and open pull requests in the tools and libraries I use.</p>
 </div>
 
-<section id="contributions" class="h-sec p-first">
-  <h2>Meshery</h2>
-  <div class="h-list">
-    <a class="h-row" href="https://github.com/meshery/meshkit/pull/1405" target="_blank" rel="noopener">
-      <p class="h-rowtitle">MeshKit</p>
-      <p>Hardened controller status reporting: mutex-protected reads and writes for Meshery Operator and MeshSync, protection against an in-flight operator lookup overwriting a newer <code>Undeployed</code> state, nil-safe MeshSync discovery when the Kubernetes or operator client is unavailable, and explicit pod, deployment, and API error states, with race-detector tests.</p>
-      <p class="h-meta">meshkit controllers · PR #1405 · merged Dec 28, 2026</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshkit/pull/1396" target="_blank" rel="noopener">
-      <p class="h-rowtitle">MeshKit</p>
-      <p>Fixed OCI layer lifetimes: tarball layer creation now keeps the gzipped archive in memory and hands out fresh readers so layers stay readable after temporary directory cleanup. Extraction rejects images with no layers using a structured error and closes compressed streams after use, with regression tests and a path-traversal check.</p>
-      <p class="h-meta">meshkit oci · PR #1396 · merged Dec 24, 2026</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshkit/pull/1356" target="_blank" rel="noopener">
-      <p class="h-rowtitle">MeshKit</p>
-      <p>Fixed NATS subscription teardown: each subscription now tracks its callbacks with a context and wait group so <code>Unsubscribe</code> cancels in-flight handlers, releases sends blocked on <code>msgch</code>, and waits for them to finish. Serialized subscribe and teardown under a mutex, made <code>CloseConnection</code> tear down every tracked subscription, and guarded against nil trackers and already-closed connections, with lifecycle and concurrency tests.</p>
-      <p class="h-meta">meshkit broker · PR #1356 · merged Dec 22, 2026</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshsync/pull/781" target="_blank" rel="noopener">
-      <p class="h-rowtitle">MeshSync</p>
-      <p>Tracked Tier-3 informer stores separately from the primary stores so discovery updates no longer wipe them, merged them into snapshot listings with deduplication and namespace filtering, and pruned them the moment an infrastructure stops or restarts. Added race tests for snapshot contents, pruning, and concurrent reconcile and shutdown.</p>
-      <p class="h-meta">meshsync · PR #781 · merged Dec 19, 2026</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/24769" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery</p>
-      <p>Made <code>mesheryctl perf apply</code> and <code>perf result</code> match performance profile names exactly and case-insensitively, paging through results so a substring match can't run or fetch the wrong profile. Added regression tests.</p>
-      <p class="h-meta">mesheryctl perf · PR #24769 · merged Dec 1, 2026</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/24211" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery</p>
-      <p>Moved <code>mesheryctl system uninstall</code> argument validation into Cobra's <code>Args</code> stage, so unexpected arguments fail with a structured error before preflight health checks touch Docker or Kubernetes. Added table-driven tests and updated the e2e BATS test.</p>
-      <p class="h-meta">mesheryctl system · PR #24211 · merged Nov 29, 2026</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/24484" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery</p>
-      <p>Added my introduction to the Meshery newcomers call notes for the week of Nov 26, 2026.</p>
-      <p class="h-meta">community intro · PR #24484 · merged Nov 27, 2026</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/24271" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery</p>
-      <p>Replaced Cobra's generic argument error in <code>mesheryctl system start</code> with the structured MeshKit error and usage message its sibling commands already return, and added the table-driven test the command was missing.</p>
-      <p class="h-meta">mesheryctl system · PR #24271 · merged Nov 24, 2026</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/25570" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery</p>
-      <p>Normalized cluster IDs across the GraphQL addon and control-plane paths: blank or duplicate IDs are trimmed and deduped, empty requests skip the database, and unmatched control planes return <code>members: []</code> instead of <code>null</code>. Covered by resolver, model, and DataLoader tests.</p>
-      <p class="h-meta">server GraphQL · PR #25570 · open</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/25265" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery</p>
-      <p>Added shared <code>Args</code> validation for <code>perf apply</code> and <code>perf result</code>, rejecting missing, blank, and extra profile names before config loading or HTTP requests. Errors link to the right command reference, and padded names trim consistently.</p>
-      <p class="h-meta">mesheryctl perf · PR #25265 · open</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/25085" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery</p>
-      <p>Taught the Local provider to honor <code>search</code> and <code>order</code> for performance results and test configs, with case-insensitive matching, sanitized column ordering, and HTTP 400 for bad pagination.</p>
-      <p class="h-meta">server local provider · PR #25085 · open</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/24590" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery</p>
-      <p>Added shared argument validation to <code>adapter deploy</code>, <code>remove</code>, and <code>validate</code>, rejecting extra or unquoted multi-word mesh names before preflight and auth checks.</p>
-      <p class="h-meta">mesheryctl adapter · PR #24590 · open</p>
-    </a>
-  </div>
-</section>
-
-<section class="h-sec">
+<section id="contributions">
+<section class="h-sec p-first">
   <h2>TablePro</h2>
   <div class="h-list">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5808" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added core schema loading and comparison: <code>load_schema</code> reads two schemas' tables in name order and records unreadable ones, while <code>compare_schemas</code> loads both sides and returns the diff and sync plan as a read-only operation. Two servers are compared only when they are the same product family, with scripted tests against the real PostgreSQL dialect.</p>
+      <p class="h-meta">core · schema compare · PR #5808 · merged Dec 30, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5807" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Gated Unix-only tests in <code>tablepro-storage</code>, <code>tablepro-session</code>, and <code>tablepro-driver-postgres</code> so all three test targets compile on Windows without losing any test on Unix, replacing Unix-only absolute paths with a portable helper and using an <code>SshTunnels</code> stub for tests that don't open tunnels.</p>
+      <p class="h-meta">core · Windows tests · PR #5807 · merged Dec 30, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5798" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Enabled inline editing of PostgreSQL and CockroachDB array cells on Linux and Windows using the server's own text form, checking only that the input is a whole array and leaving dimensions and elements to the server. Refuses types whose elements would be rounded, casts domains over arrays to their underlying type, keeps session-dependent arrays read-only, and supports pasting into array columns.</p>
+      <p class="h-meta">core · array editing · PR #5798 · merged Dec 30, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5797" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added Restore Database for SQLite in the Linux session menu, writing backup pages into the open file through SQLite's online backup API in one transaction instead of swapping the file while tabs or other programs have it open. Runs <code>quick_check</code> first, preserves file owner, mode, and links, keeps the database unchanged on failure or stop, and reloads open tabs afterwards.</p>
+      <p class="h-meta">linux · sqlite restore · PR #5797 · merged Dec 30, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5796" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Core editor sessions now detect an idle connection the server ended: PostgreSQL watches its socket continuously and libSQL polls every 4 seconds while holding something. The FFI exposes <code>wait_for_loss(cancel)</code>, so Windows closes the transaction bar immediately, Linux removes Commit and Roll Back and stops asking about the dead transaction, and Android drops it at once, without sending a queued run.</p>
+      <p class="h-meta">core editor · session loss · PR #5796 · merged Dec 30, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5795" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Server Processes now lists CockroachDB cluster sessions on Linux and Windows from <code>crdb_internal.cluster_sessions</code> and <code>cluster_queries</code>, with <code>CANCEL QUERY</code> and <code>CANCEL SESSION</code> actions. Gave CockroachDB its own <code>ActivityDialect</code> and made <code>ServerProcess.id</code> a string across core, FFI, Linux, and Windows, validated per driver before it reaches SQL.</p>
+      <p class="h-meta">core postgres · CockroachDB sessions · PR #5795 · merged Dec 30, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5737" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Made core file replacement resilient on Windows: <code>rename_over</code> retries for about 300 ms when antivirus, backup, or indexing tools briefly hold the target without sharing it for delete, and no longer marks replacement files as temporary. Used for <code>connections.json</code>, the team library, drafts, settings, and upgrade backups, with Windows CI tests for all three sharing modes.</p>
+      <p class="h-meta">core · Windows file replace · PR #5737 · merged Dec 28, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5736" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Fixed Team Library password handling when a removed connection is shared again: Keep Mine now sends the team's current password sealed for the place it is kept, waits on the old password copy until that choice is answered, and drops a stale copy after a second removal.</p>
+      <p class="h-meta">core sync · PR #5736 · merged Dec 28, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5735" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Team Library conflicts with no common base now list members only one side has, such as an SSH tunnel, so the answer resolves them together instead of pairing the tunnel with the other side's password. Later pulls keep the conflict intact, while members this device never writes stay as the team has them.</p>
+      <p class="h-meta">core sync · PR #5735 · merged Dec 28, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5734" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Oracle SQL exports and table scripts now preserve <code>COLLATE USING_NLS_COMP</code> on text columns when the schema's default collation differs, so exported tables don't silently become case-insensitive on <code>=</code> or unique keys. Reads column and user default collations in one query on 12.2+, excluding LOB columns.</p>
+      <p class="h-meta">core oracle · SQL export · PR #5734 · merged Dec 28, 2026</p>
+    </a>
     <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5705" target="_blank" rel="noopener">
       <p class="h-rowtitle">TablePro</p>
       <p>Shared libSQL and Turso connections between the Mac and the Linux and Windows apps through team sync and import. The record keeps its own connection values across pulls and pushes, the token stays sealed to the record's type, host, port, TLS mode, and fields, <code>libsql://</code> and <code>https://</code> always enforce full TLS verification, and local files, missing URLs, or URLs with paths, parameters, logins, or other schemes are refused instead of dialed.</p>
@@ -335,10 +320,129 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
     </a>
   </div>
 </section>
-
+<section class="h-sec">
+  <h2>Meshery ecosystem</h2>
+  <div class="h-list">
+    <a class="h-row" href="https://github.com/meshery/meshkit/pull/1405" target="_blank" rel="noopener">
+      <p class="h-rowtitle">MeshKit</p>
+      <p>Hardened controller status reporting: mutex-protected reads and writes for Meshery Operator and MeshSync, protection against an in-flight operator lookup overwriting a newer <code>Undeployed</code> state, nil-safe MeshSync discovery when the Kubernetes or operator client is unavailable, and explicit pod, deployment, and API error states, with race-detector tests.</p>
+      <p class="h-meta">meshkit controllers · PR #1405 · merged Dec 28, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshkit/pull/1396" target="_blank" rel="noopener">
+      <p class="h-rowtitle">MeshKit</p>
+      <p>Fixed OCI layer lifetimes: tarball layer creation now keeps the gzipped archive in memory and hands out fresh readers so layers stay readable after temporary directory cleanup. Extraction rejects images with no layers using a structured error and closes compressed streams after use, with regression tests and a path-traversal check.</p>
+      <p class="h-meta">meshkit oci · PR #1396 · merged Dec 24, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshkit/pull/1356" target="_blank" rel="noopener">
+      <p class="h-rowtitle">MeshKit</p>
+      <p>Fixed NATS subscription teardown: each subscription now tracks its callbacks with a context and wait group so <code>Unsubscribe</code> cancels in-flight handlers, releases sends blocked on <code>msgch</code>, and waits for them to finish. Serialized subscribe and teardown under a mutex, made <code>CloseConnection</code> tear down every tracked subscription, and guarded against nil trackers and already-closed connections, with lifecycle and concurrency tests.</p>
+      <p class="h-meta">meshkit broker · PR #1356 · merged Dec 22, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshsync/pull/781" target="_blank" rel="noopener">
+      <p class="h-rowtitle">MeshSync</p>
+      <p>Tracked Tier-3 informer stores separately from the primary stores so discovery updates no longer wipe them, merged them into snapshot listings with deduplication and namespace filtering, and pruned them the moment an infrastructure stops or restarts. Added race tests for snapshot contents, pruning, and concurrent reconcile and shutdown.</p>
+      <p class="h-meta">meshsync · PR #781 · merged Dec 19, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/24769" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Made <code>mesheryctl perf apply</code> and <code>perf result</code> match performance profile names exactly and case-insensitively, paging through results so a substring match can't run or fetch the wrong profile. Added regression tests.</p>
+      <p class="h-meta">mesheryctl perf · PR #24769 · merged Dec 1, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/24211" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Moved <code>mesheryctl system uninstall</code> argument validation into Cobra's <code>Args</code> stage, so unexpected arguments fail with a structured error before preflight health checks touch Docker or Kubernetes. Added table-driven tests and updated the e2e BATS test.</p>
+      <p class="h-meta">mesheryctl system · PR #24211 · merged Nov 29, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/24484" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Added my introduction to the Meshery newcomers call notes for the week of Nov 26, 2026.</p>
+      <p class="h-meta">community intro · PR #24484 · merged Nov 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/24271" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Replaced Cobra's generic argument error in <code>mesheryctl system start</code> with the structured MeshKit error and usage message its sibling commands already return, and added the table-driven test the command was missing.</p>
+      <p class="h-meta">mesheryctl system · PR #24271 · merged Nov 24, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/25570" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Normalized cluster IDs across the GraphQL addon and control-plane paths: blank or duplicate IDs are trimmed and deduped, empty requests skip the database, and unmatched control planes return <code>members: []</code> instead of <code>null</code>. Covered by resolver, model, and DataLoader tests.</p>
+      <p class="h-meta">server GraphQL · PR #25570 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/25265" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Added shared <code>Args</code> validation for <code>perf apply</code> and <code>perf result</code>, rejecting missing, blank, and extra profile names before config loading or HTTP requests. Errors link to the right command reference, and padded names trim consistently.</p>
+      <p class="h-meta">mesheryctl perf · PR #25265 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/25085" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Taught the Local provider to honor <code>search</code> and <code>order</code> for performance results and test configs, with case-insensitive matching, sanitized column ordering, and HTTP 400 for bad pagination.</p>
+      <p class="h-meta">server local provider · PR #25085 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/24590" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Added shared argument validation to <code>adapter deploy</code>, <code>remove</code>, and <code>validate</code>, rejecting extra or unquoted multi-word mesh names before preflight and auth checks.</p>
+      <p class="h-meta">mesheryctl adapter · PR #24590 · open</p>
+    </a>
+  </div>
+</section>
 <section class="h-sec">
   <h2>Other projects</h2>
   <div class="h-list">
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2515" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Defaulted plain <code>openai</code> Chat Completions to <code>gpt-6-luna</code> when no model is set and the request targets OpenAI's public API, while custom gateways keep the <code>gpt-4o</code> fallback. Sets <code>reasoning_effort</code> to <code>none</code> and <code>max_completion_tokens</code> by default for that model, adds a link-safe HTTP transport workaround for Norma's thinking-mode behavior, and adds an explicit <code>__unset__</code> sentinel to the LLM profile form.</p>
+      <p class="h-meta">agent · model defaults · PR #2515 · merged Dec 29, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2513" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>LLM pool profiles that answer HTTP 200 with a provider refusal stop reason now fail over to the next profile in the chain instead of returning the refusal as the final answer. Drains the refused turn so usage is still recorded, keeps refusals health-neutral for the circuit breaker, and moves the classifier into <code>llmpolicy.IsRefusalStop</code>.</p>
+      <p class="h-meta">llmpool · failover · PR #2513 · merged Dec 29, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2512" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Added a copyable, vendor-neutral OpenAI-compatible gateway example to the README with a reserved <code>.example</code> base URL, catalog-based model selection, and shell-safe placeholders.</p>
+      <p class="h-meta">docs · PR #2512 · merged Dec 29, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2506" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Added a complete German UI locale: 3,091 entries translated from the English keys using the German docs' terminology, registered in the i18n index with <code>de-DE</code> formatting, plus detection, fallback, persistence, and storage-blocked tests.</p>
+      <p class="h-meta">i18n · PR #2506 · merged Dec 28, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2476" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Synced rootless Podman verification caveats across <code>INSTALL.md</code>, <code>docs/SANDBOX.md</code>, translated install guides, and the install/update scripts, adding workspace ownership to the list of unverified areas and pointing at the follow-up tracker.</p>
+      <p class="h-meta">docs · Podman · PR #2476 · merged Dec 28, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2475" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Added German translations of README, INSTALL, and SECURITY, added German to the language selectors, corrected the manual Docker Compose example to include <code>ARTEX_RUNNER_TOKEN</code>, and aligned the rootless Podman caveat with the English docs.</p>
+      <p class="h-meta">docs · i18n · PR #2475 · merged Dec 28, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/225" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Corrected stale SQLite references left over from the PostgreSQL migration in command comments and the changelog, documented that the untrusted-output boundary is now on by default with <code>ARTEX_UNTRUSTED_BOUNDARY</code>, and replaced version-pinned examples with placeholders.</p>
+      <p class="h-meta">docs · PR #225 · merged Nov 14, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2605" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Names the actual node kind in worker trace lookup errors instead of returning a generic not-found error, with role-aware tool hints for worker, planner, and main-agent toolsets.</p>
+      <p class="h-meta">agent · PR #2605 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2604" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Removes unavailable planner-only tool names from worker-facing prompts and tool descriptions, pointing workers at <code>list_findings</code>, <code>task_brief</code>, and <code>node_detail</code>.</p>
+      <p class="h-meta">agent · PR #2604 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2514" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Adds the backend for an opt-in <code>reference_hosts</code> egress allowlist: validated and canonicalized exact hostnames stored in their own settings key, allowing reference look-ups without treating those hosts as targets.</p>
+      <p class="h-meta">sandbox · PR #2514 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/yushui2022/Moltskin-Browser/pull/218" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Moltskin</p>
+      <p>Added offline, host-independent tests for the Windows-only branches of <code>moltskin-browser install-skills</code>: <code>.cmd</code> CLI wrappers with CRLF line endings and quoted interpreter paths, skill directory copying without symlink privileges, and HKCU user PATH registration, with mocked <code>winreg</code> and no registry or network side effects.</p>
+      <p class="h-meta">windows · installer tests · PR #218 · merged Dec 29, 2026</p>
+    </a>
     <a class="h-row" href="https://github.com/LibrePhotos/librephotos/pull/3576" target="_blank" rel="noopener">
       <p class="h-rowtitle">LibrePhotos</p>
       <p>Normalized person names case-insensitively on the backend: added NFC-cleaned comparison helpers, a migration, and matching logic so "Alice" and "alice" resolve to the same person.</p>
@@ -364,7 +468,23 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
       <p>Paginated Trakt user-data requests so lookups return more than the first 100 items, with a defensive loop guard and a courtesy rate limit added in review.</p>
       <p class="h-meta">2.0k★ media automation tool</p>
     </a>
+    <a class="h-row" href="https://github.com/boringcollege/postgres-by-example/pull/1" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Postgres by Example</p>
+      <p>Fixed broken relative navigation links between the book's Markdown chapters so the next-chapter links point at the right pages.</p>
+      <p class="h-meta">docs · PR #1 · merged Jun 22, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/boringcollege/postgres-by-example/pull/2" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Postgres by Example</p>
+      <p>Proposes adding a link to the interactive web reader at psql.zerodaily.in in the README before the table of contents.</p>
+      <p class="h-meta">docs · PR #2 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/fastapi-users/fastapi-users-db-sqlalchemy/pull/29" target="_blank" rel="noopener">
+      <p class="h-rowtitle">fastapi-users</p>
+      <p>Changes <code>access_token</code> and <code>refresh_token</code> columns from <code>String(1024)</code> to <code>Text</code> so long RS256 OAuth2 tokens don't overflow PostgreSQL's column limit.</p>
+      <p class="h-meta">PR #29 · open</p>
+    </a>
   </div>
+</section>
 </section>
 
 <footer class="h-foot">
