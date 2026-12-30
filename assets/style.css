@@ -570,6 +570,24 @@ pre.code .n { color: #e3c7a1; }
 .h-meta { margin-top: 6px; color: var(--faint); font-size: 14px; }
 .h-row:hover .h-rowtitle { text-decoration: underline; text-underline-offset: 4px; }
 
+.pr-note { margin-bottom: 14px; color: var(--soft); font-size: 15px; line-height: 1.45; }
+.pr-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+.pr-group:last-child { border-bottom: 1px solid var(--line); }
+.pr-date { min-width: 74px; color: var(--faint); font-size: 14px; }
+.pr-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.pr-links a {
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--soft);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.pr-links a:hover { border-color: var(--soft); color: var(--ink); }
+
 .find { padding: 18px 0; border-top: 1px solid var(--line); }
 .find:last-child { border-bottom: 1px solid var(--line); }
 .find-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
