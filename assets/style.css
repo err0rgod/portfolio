@@ -587,6 +587,21 @@ pre.code .n { color: #e3c7a1; }
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 .pr-links a:hover { border-color: var(--soft); color: var(--ink); }
+.pr-links a.open { border-style: dashed; background: transparent; color: var(--faint); }
+
+.pr-block { margin-top: 26px; }
+.pr-block:first-of-type { margin-top: 6px; }
+.pr-repo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 18px; font-weight: 500; }
+.pr-repo a { border-bottom: 1px solid var(--line); }
+.pr-repo a:hover { border-bottom-color: var(--ink); }
+.pr-count { color: var(--faint); font-size: 13px; font-weight: 400; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.contrib { list-style: none; margin: 0 0 12px; }
+.contrib li { position: relative; padding: 3px 0 3px 14px; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.contrib li::before { content: "–"; position: absolute; left: 0; color: var(--faint); }
+.contrib b { color: var(--ink); font-weight: 500; }
+.contrib code { font-size: 0.86em; }
+.pr-block .pr-group:first-child { border-top: 1px solid var(--line); }
+.pr-block .pr-groups { margin-bottom: 6px; }
 
 .find { padding: 18px 0; border-top: 1px solid var(--line); }
 .find:last-child { border-bottom: 1px solid var(--line); }

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open source, detailed - Nirbhay Katiyar</title>
+<meta name="description" content="Detailed list of merged and open pull requests by Nirbhay Katiyar in the Meshery ecosystem, TablePro, ARTEX, Moltskin, LibrePhotos, Glaze, and Flexget.">
+<link rel="canonical" href="https://nirbhay.me/doss/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open source - Nirbhay Katiyar">
+<meta property="og:description" content="Detailed list of merged and open pull requests by Nirbhay Katiyar in the Meshery ecosystem, TablePro, ARTEX, Moltskin, LibrePhotos, Glaze, and Flexget.">
+<meta property="og:url" content="https://nirbhay.me/doss/">
+<meta property="og:image" content="https://nirbhay.me/assets/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=bf9dba27">
+<script>
+try {
+  var t = localStorage.getItem('nk-theme');
+  if (t === 'dark')
+    document.documentElement.classList.add('dark');
+} catch (e) {}
+if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('m-js');
+  setTimeout(function () { if (!window.__mOk) document.documentElement.classList.remove('m-js'); }, 2500);
+}
+</script>
+</head>
+<body class="proj">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-md" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="6.5" cy="12" rx="6.5" ry="7"/><ellipse cx="17.4" cy="12" rx="3.2" ry="6.6"/><ellipse cx="22.6" cy="12" rx="1.2" ry="6"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<div class="h-col">
+<header class="p-bar">
+  <a class="p-home" href="../index.html"><img src="../assets/img/avatar.jpg" alt="" width="28" height="28">Nirbhay Katiyar</a>
+  <div class="h-tools">
+    <button class="h-k" id="kOpen" type="button" aria-label="Open command palette"><kbd>Ctrl K</kbd></button>
+    <button class="theme-sw" id="themeSw" type="button" aria-label="Switch color theme"></button>
+  </div>
+</header>
+
+<div class="dhead">
+  <a class="back" href="../index.html">← Home</a>
+  <h1>Open source <span class="g">Detailed view</span></h1>
+  <p class="tagline">Every merged and open pull request, with what changed and why, grouped by project.</p>
+  <div class="dlinks">
+    <a class="btn solid" href="../oss/">← Compact view</a>
+  </div>
+</div>
+
+<section id="contributions">
+<section class="h-sec p-first">
+  <h2>Meshery ecosystem</h2>
+  <div class="h-list">
+    <a class="h-row" href="https://github.com/meshery/meshkit/pull/1405" target="_blank" rel="noopener">
+      <p class="h-rowtitle">MeshKit</p>
+      <p>Hardened controller status reporting: mutex-protected reads and writes for Meshery Operator and MeshSync, protection against an in-flight operator lookup overwriting a newer <code>Undeployed</code> state, nil-safe MeshSync discovery when the Kubernetes or operator client is unavailable, and explicit pod, deployment, and API error states, with race-detector tests.</p>
+      <p class="h-meta">meshkit controllers · PR #1405 · merged Dec 28, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshkit/pull/1396" target="_blank" rel="noopener">
+      <p class="h-rowtitle">MeshKit</p>
+      <p>Fixed OCI layer lifetimes: tarball layer creation now keeps the gzipped archive in memory and hands out fresh readers so layers stay readable after temporary directory cleanup. Extraction rejects images with no layers using a structured error and closes compressed streams after use, with regression tests and a path-traversal check.</p>
+      <p class="h-meta">meshkit oci · PR #1396 · merged Dec 24, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshkit/pull/1356" target="_blank" rel="noopener">
+      <p class="h-rowtitle">MeshKit</p>
+      <p>Fixed NATS subscription teardown: each subscription now tracks its callbacks with a context and wait group so <code>Unsubscribe</code> cancels in-flight handlers, releases sends blocked on <code>msgch</code>, and waits for them to finish. Serialized subscribe and teardown under a mutex, made <code>CloseConnection</code> tear down every tracked subscription, and guarded against nil trackers and already-closed connections, with lifecycle and concurrency tests.</p>
+      <p class="h-meta">meshkit broker · PR #1356 · merged Dec 22, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshsync/pull/781" target="_blank" rel="noopener">
+      <p class="h-rowtitle">MeshSync</p>
+      <p>Tracked Tier-3 informer stores separately from the primary stores so discovery updates no longer wipe them, merged them into snapshot listings with deduplication and namespace filtering, and pruned them the moment an infrastructure stops or restarts. Added race tests for snapshot contents, pruning, and concurrent reconcile and shutdown.</p>
+      <p class="h-meta">meshsync · PR #781 · merged Dec 19, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/24769" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Made <code>mesheryctl perf apply</code> and <code>perf result</code> match performance profile names exactly and case-insensitively, paging through results so a substring match can't run or fetch the wrong profile. Added regression tests.</p>
+      <p class="h-meta">mesheryctl perf · PR #24769 · merged Dec 1, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/24211" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Moved <code>mesheryctl system uninstall</code> argument validation into Cobra's <code>Args</code> stage, so unexpected arguments fail with a structured error before preflight health checks touch Docker or Kubernetes. Added table-driven tests and updated the e2e BATS test.</p>
+      <p class="h-meta">mesheryctl system · PR #24211 · merged Nov 29, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/24484" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Added my introduction to the Meshery newcomers call notes for the week of Nov 26, 2026.</p>
+      <p class="h-meta">community intro · PR #24484 · merged Nov 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/24271" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Replaced Cobra's generic argument error in <code>mesheryctl system start</code> with the structured MeshKit error and usage message its sibling commands already return, and added the table-driven test the command was missing.</p>
+      <p class="h-meta">mesheryctl system · PR #24271 · merged Nov 24, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/25570" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Normalized cluster IDs across the GraphQL addon and control-plane paths: blank or duplicate IDs are trimmed and deduped, empty requests skip the database, and unmatched control planes return <code>members: []</code> instead of <code>null</code>. Covered by resolver, model, and DataLoader tests.</p>
+      <p class="h-meta">server GraphQL · PR #25570 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/25265" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Added shared <code>Args</code> validation for <code>perf apply</code> and <code>perf result</code>, rejecting missing, blank, and extra profile names before config loading or HTTP requests. Errors link to the right command reference, and padded names trim consistently.</p>
+      <p class="h-meta">mesheryctl perf · PR #25265 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/25085" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Taught the Local provider to honor <code>search</code> and <code>order</code> for performance results and test configs, with case-insensitive matching, sanitized column ordering, and HTTP 400 for bad pagination.</p>
+      <p class="h-meta">server local provider · PR #25085 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/24590" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Added shared argument validation to <code>adapter deploy</code>, <code>remove</code>, and <code>validate</code>, rejecting extra or unquoted multi-word mesh names before preflight and auth checks.</p>
+      <p class="h-meta">mesheryctl adapter · PR #24590 · open</p>
+    </a>
+  </div>
+</section>
+
+<section class="h-sec">
+  <h2>TablePro</h2>
+  <div class="h-list">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5808" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added core schema loading and comparison: <code>load_schema</code> reads two schemas' tables in name order and records unreadable ones, while <code>compare_schemas</code> loads both sides and returns the diff and sync plan as a read-only operation. Two servers are compared only when they are the same product family, with scripted tests against the real PostgreSQL dialect.</p>
+      <p class="h-meta">core · schema compare · PR #5808 · merged Dec 30, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5807" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Gated Unix-only tests in <code>tablepro-storage</code>, <code>tablepro-session</code>, and <code>tablepro-driver-postgres</code> so all three test targets compile on Windows without losing any test on Unix, replacing Unix-only absolute paths with a portable helper and using an <code>SshTunnels</code> stub for tests that don't open tunnels.</p>
+      <p class="h-meta">core · Windows tests · PR #5807 · merged Dec 30, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5798" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Enabled inline editing of PostgreSQL and CockroachDB array cells on Linux and Windows using the server's own text form, checking only that the input is a whole array and leaving dimensions and elements to the server. Refuses types whose elements would be rounded, casts domains over arrays to their underlying type, keeps session-dependent arrays read-only, and supports pasting into array columns.</p>
+      <p class="h-meta">core · array editing · PR #5798 · merged Dec 30, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5797" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added Restore Database for SQLite in the Linux session menu, writing backup pages into the open file through SQLite's online backup API in one transaction instead of swapping the file while tabs or other programs have it open. Runs <code>quick_check</code> first, preserves file owner, mode, and links, keeps the database unchanged on failure or stop, and reloads open tabs afterwards.</p>
+      <p class="h-meta">linux · sqlite restore · PR #5797 · merged Dec 30, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5796" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Core editor sessions now detect an idle connection the server ended: PostgreSQL watches its socket continuously and libSQL polls every 4 seconds while holding something. The FFI exposes <code>wait_for_loss(cancel)</code>, so Windows closes the transaction bar immediately, Linux removes Commit and Roll Back and stops asking about the dead transaction, and Android drops it at once, without sending a queued run.</p>
+      <p class="h-meta">core editor · session loss · PR #5796 · merged Dec 30, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5795" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Server Processes now lists CockroachDB cluster sessions on Linux and Windows from <code>crdb_internal.cluster_sessions</code> and <code>cluster_queries</code>, with <code>CANCEL QUERY</code> and <code>CANCEL SESSION</code> actions. Gave CockroachDB its own <code>ActivityDialect</code> and made <code>ServerProcess.id</code> a string across core, FFI, Linux, and Windows, validated per driver before it reaches SQL.</p>
+      <p class="h-meta">core postgres · CockroachDB sessions · PR #5795 · merged Dec 30, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5737" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Made core file replacement resilient on Windows: <code>rename_over</code> retries for about 300 ms when antivirus, backup, or indexing tools briefly hold the target without sharing it for delete, and no longer marks replacement files as temporary. Used for <code>connections.json</code>, the team library, drafts, settings, and upgrade backups, with Windows CI tests for all three sharing modes.</p>
+      <p class="h-meta">core · Windows file replace · PR #5737 · merged Dec 28, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5736" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Fixed Team Library password handling when a removed connection is shared again: Keep Mine now sends the team's current password sealed for the place it is kept, waits on the old password copy until that choice is answered, and drops a stale copy after a second removal.</p>
+      <p class="h-meta">core sync · PR #5736 · merged Dec 28, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5735" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Team Library conflicts with no common base now list members only one side has, such as an SSH tunnel, so the answer resolves them together instead of pairing the tunnel with the other side's password. Later pulls keep the conflict intact, while members this device never writes stay as the team has them.</p>
+      <p class="h-meta">core sync · PR #5735 · merged Dec 28, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5734" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Oracle SQL exports and table scripts now preserve <code>COLLATE USING_NLS_COMP</code> on text columns when the schema's default collation differs, so exported tables don't silently become case-insensitive on <code>=</code> or unique keys. Reads column and user default collations in one query on 12.2+, excluding LOB columns.</p>
+      <p class="h-meta">core oracle · SQL export · PR #5734 · merged Dec 28, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5705" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Shared libSQL and Turso connections between the Mac and the Linux and Windows apps through team sync and import. The record keeps its own connection values across pulls and pushes, the token stays sealed to the record's type, host, port, TLS mode, and fields, <code>libsql://</code> and <code>https://</code> always enforce full TLS verification, and local files, missing URLs, or URLs with paths, parameters, logins, or other schemes are refused instead of dialed.</p>
+      <p class="h-meta">core · sync &amp; import · PR #5705 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5703" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Explained why Team Library edits wait after an owner resets their account keys and changes the team key. A member who hasn't accepted the owner's new key now sees <code>RestartHeld</code> or <code>KeyStopped</code> from <code>TeamBook</code> instead of reading <code>Ready</code>, while the existing certificates, pins, and step logic stay unchanged.</p>
+      <p class="h-meta">core sync · PR #5703 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5702" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>ClickHouse query tabs now know what the session holds (temporary objects, <code>SET</code>/<code>SET ROLE</code>/<code>EXECUTE AS</code> settings) and say what a lost connection took with it. A tab that set nothing up reconnects and keeps its <code>USE</code> database instead of failing with a closed connection, while tabs holding state or an open transaction are still told the session is gone.</p>
+      <p class="h-meta">core · ClickHouse session · PR #5702 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5700" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Server Processes on Linux now shows server uptime and adds a Processes/Locks switcher for PostgreSQL: lock waits show which sessions wait on whom, on which table, in which mode, for how long, and with the selected query below. Lock reads run only while Locks is visible, and selection and keyboard focus survive refreshes.</p>
+      <p class="h-meta">linux · server processes · PR #5700 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5699" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Fixed a SQLite backup edge case: stopping a backup while its finished copy is being flushed now answers only once that copy is gone, waiting up to 30 seconds past the cancel grace instead of leaving a hidden <code>.tmp</code> behind on Windows.</p>
+      <p class="h-meta">core sqlite · backup · PR #5699 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5698" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Fixed sideways Shift+wheel scrolling on Windows: a turn that landed within about 0.001 px of its end was ignored by the <code>ScrollViewer</code>, leaving columns a pixel short. <code>GridWheel.Position</code> now snaps the final half-pixel, with a regression test.</p>
+      <p class="h-meta">windows · grid scrolling · PR #5698 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5697" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Stopped flaky Windows tests from holding <code>connections.json</code> open while the app saved, which made saves fail on Windows. The color and group tests now read the file only after a save has changed it, and wait for the whole menu to close.</p>
+      <p class="h-meta">windows · test stability · PR #5697 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5696" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>WinUI test failures now report every unhandled XAML exception with its message, exception, and stack trace, instead of only the first, so tests can show two failures at once.</p>
+      <p class="h-meta">windows · tests · PR #5696 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5665" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>When a Linux query tab's connection is replaced, the tab now says once what went with it: temporary tables, session settings, user variables, prepared statements, held cursors, session locks, or <code>LISTEN</code>, naming only the kinds and never a value or object name. The statement isn't sent to the new connection until that message is shown, and the script runner tracks the session state through a <code>SessionHold</code>.</p>
+      <p class="h-meta">linux · session state · PR #5665 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5664" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added core reads for PostgreSQL lock waits and server uptime: <code>server_lock_waits</code> lists waiting sessions with their blocker, table, mode, wait duration, user, database, and statement, and <code>server_uptime_seconds</code> reports how long the server has been up. Blocker IDs line up with the existing <code>ServerProcess</code> list, and prepared transactions are named explicitly.</p>
+      <p class="h-meta">core · postgres locks · PR #5664 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5663" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Imported connections whose TLS mode is unknown now start with certificate verification on, or with the engine's strictest mode, across macOS, iOS, Linux, and Windows. The import note names the mode actually applied, and MySQL Workbench, DataGrip, Navicat, <code>.tablepro</code> files, and team copies no longer silently fall back to weaker TLS.</p>
+      <p class="h-meta">connections · TLS · PR #5663 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5662" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Enabled editing query results on CockroachDB in Linux and Windows. The driver resolves a one-table <code>SELECT</code> result to its table by name without PostgreSQL's <code>pg_locks</code> check, which CockroachDB leaves empty, while keeping the existing protection against same-named tables created mid-cursor on PostgreSQL.</p>
+      <p class="h-meta">core · CockroachDB results · PR #5662 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5661" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Explain Query on Linux and Explain Plan on Windows now work on CockroachDB. Dialects and sessions expose their own explain variants, a parser for CockroachDB's <code>EXPLAIN</code> and <code>EXPLAIN ANALYZE</code> text reads durations, index advice, and step costs, and the Mac reads CockroachDB plans through the same parser as PostgreSQL.</p>
+      <p class="h-meta">core · CockroachDB plans · PR #5661 · merged Dec 27, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5578" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added a Server Processes tab to the Linux app for PostgreSQL, MySQL, MariaDB, and SQL Server: live session lists with selectable refresh intervals, picked-session query details, Stop Query, and Terminate Session. It re-reads the list on the acting connection before sending anything so reused session IDs are left alone, turns actions off on read-only connections, and keeps selection and focus stable across refreshes. Moved the shared process rules from the FFI crate into <code>tablepro-session</code> so Linux and Windows use the same checks, with new GTK tests.</p>
+      <p class="h-meta">linux · server processes · PR #5578 · merged Dec 26, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5573" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added core schema comparison and sync planning: <code>diff_schemas</code> pairs tables between a source and target, compares them with <code>ddl::diff_table</code>, and records differences no statement can remove; <code>plan_schema_sync</code> orders steps with their full <code>DdlPlan</code>, dropping foreign keys first and adding them last. Refuses tables a dialect can't safely change, preserves constraint and foreign-key clauses the columns don't express, and includes fixes to Linux and Windows structure-tab edits. Covered by unit, integration, and conformance tests across SQLite, DuckDB, PostgreSQL, MySQL, MariaDB, and SQL Server.</p>
+      <p class="h-meta">core · schema diff &amp; sync · PR #5573 · merged Dec 26, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5577" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added Explain Query for PostgreSQL in the Linux SQL editor: a plan tree with per-step cost or row bars, the costliest step marked, a details pane, and raw JSON. Explain runs through the normal script-run path so Stop, timeouts, history, and Safe Mode apply, and it only ever wraps the first selected statement. Also fixed the Windows FFI prefix bug where <code>EXPLAIN</code> was prepended to a multi-statement selection and the remaining statements could execute.</p>
+      <p class="h-meta">linux · query plans · PR #5577 · merged Dec 26, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5579" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Listed a server's databases as a tree in the Linux sidebar for PostgreSQL and SQL Server: the active database first with its schemas, other databases as closed rows that open beside the connection, system databases hidden behind a preference, and search covering both open and closed databases. Moved the show/order rules into core <code>databases_beside</code> with a new ADR and GTK tests including a 5,000-database server.</p>
+      <p class="h-meta">linux · sidebar · PR #5579 · merged Dec 26, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5574" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added Back Up Database… for SQLite in the Linux app using <code>VACUUM INTO</code> on a separate read-only connection. Encrypted SQLCipher files stay encrypted at the same version, the copy is written beside the destination then renamed atomically so the old backup survives until complete, and paths pointing at the live database, its sidecar files, or open files are refused. Added core <code>backup_to_file</code> and integration tests for encryption, stopping mid-copy, and file-size errors.</p>
+      <p class="h-meta">linux · sqlite backup · PR #5574 · merged Dec 26, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5475" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Staged Drop Table, Truncate Table, Drop Schema, Drop Database, and Drop Keyspace in Linux until Save instead of executing immediately. Extracted catalog-batch ordering into core <code>ddl/catalog_batch</code>, added a per-session pending-changes bar with Preview SQL, Discard, Save, and Stop Saving, plus cancel actions in the sidebar, close/disconnect prompts, and marks on affected rows. Tests cover ordering, cancelling, and failed saves.</p>
+      <p class="h-meta">linux · pending catalog · PR #5475 · merged Dec 24, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5467" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Reorganized Linux menus: a New submenu and Organize section in the connection menu, row actions ahead of column actions in the grid cell menu, and grouped sections across the main, session, and editor menus, with an app.help action opening the docs and updated menu tests.</p>
+      <p class="h-meta">linux · menus · PR #5467 · merged Dec 23, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5470" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Reworked Linux's Structure tab around a column table (name, type, nullable, default, key) with editable cells and a detail pane for the selected column. Moved the section switcher into the top bar across columns, indexes, foreign keys, options, and SQL, and moved <code>Drop Table…</code> into More Structure Actions. Added widget tests for column edits, read-only connections, and removing the last column.</p>
+      <p class="h-meta">linux · PR #5470 · merged Dec 23, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5469" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Split Linux's connect dialog into navigation pages: essentials and Color/Group on the form, with Network, Safety, and Advanced as subpages whose rows summarize their current values. Failed Test Connection checks now show the full reason inline with selectable text, a screen-reader announcement, and a TLS fix button; added widget tests for engine or URL changes mid-test and every page's accessibility.</p>
+      <p class="h-meta">linux · PR #5469 · merged Dec 23, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5154" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Closed a DuckDB file-access gap: Allow File Access now refuses a connection whose file lives on the SSH host, with FFI and storage tests confirming the grant matches the file the connection actually opens.</p>
+      <p class="h-meta">core · PR #5154 · merged Dec 21, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5153" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added per-engine data type suggestions for column definitions across <code>CREATE TABLE</code> and <code>ALTER TABLE</code> column clauses, keeping ClickHouse's case-sensitive spellings and skipping catalog fetches in the new <code>ColumnType</code> completion scope. Covered by core, FFI, Linux, and Windows tests.</p>
+      <p class="h-meta">core completion · PR #5153 · merged Dec 21, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5152" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Stopped Linux from asking the file-access question for a DuckDB file that moved to the SSH host while the dialog was open; it now shows the refusal toast instead, with a widget test waiting for the replacement session.</p>
+      <p class="h-meta">linux · PR #5152 · merged Dec 21, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5130" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Kept settings and commands apart in the command palette's scopes: rows are filtered by the selected scope's exact kinds after the core ranks them, since the core gives settings and commands the same kind, and each empty-query section is named from the rows kept in scope. Added ranker tests for both scopes, with and without a query.</p>
+      <p class="h-meta">windows · PR #5130 · merged Dec 20, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5087" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added a Windows-only test that fills SQLite with a million rows, reads all 1,000 pages of 1,000 rows by offset, jumps to the last page, and exports the table as quoted CSV, checking every id and label under per-step time and memory bounds so a stall fails at its bound instead of the job's timeout.</p>
+      <p class="h-meta">windows · PR #5087 · merged Dec 19, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5103" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added a Windows live test over a 50,000-table catalog, 100 schemas of 500 tables on PostgreSQL and one database of 50,000 on MySQL, measuring listing, search, and completion under the same bounds as Linux. Each untimed check ranks every proposal and compares the full table set.</p>
+      <p class="h-meta">windows · PR #5103 · merged Dec 19, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5088" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added a UI test that kills the app mid-save while SQLite holds a hot rollback journal, then verifies the relaunch rolls back the rename and the insert, <code>PRAGMA integrity_check</code> is <code>ok</code>, and Save stays blocked until Discard. Runs in CI's Windows x64 and Arm64 jobs.</p>
+      <p class="h-meta">windows · PR #5088 · merged Dec 18, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5085" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added crash reporting on next launch: a managed crash writes its own report with the version, build, OS, and the whole exception, launch prunes to the newest 20 so a crash loop stays bounded, and the primary window offers each new report once, opening it selected in File Explorer. Covered by model, localization, and UI tests.</p>
+      <p class="h-meta">windows · PR #5085 · merged Dec 18, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5086" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added SQLite to the Windows live tests, reading every value of the core's shared value corpus through a table page and the query editor, alongside the shared listing, structure, save, and explain cases. SQLite now runs in every Windows job.</p>
+      <p class="h-meta">windows · PR #5086 · merged Dec 18, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5089" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Documented the Windows threat surfaces in the scanner's threat model, covering interop, activation, MCP and the CLI, AI tool calls, updates, secrets and policy, sync, logging, files, the terminal, rendering, and SSH/TLS, with Windows severity examples and test commands.</p>
+      <p class="h-meta">windows · PR #5089 · merged Dec 18, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5068" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Exposed the core's CSV export options through the Rust FFI and interop layer, bringing delimiter, quoting, header, and formatting choices to Windows export results. Settings persist across sessions while formula sanitizing stays on the local machine.</p>
+      <p class="h-meta">Windows · CSV export · PR #5068 · merged Dec 17, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5065" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added JSON Lines export to the Windows app, backed by the core's existing <code>JsonLinesEncoder</code> and exposed through the FFI, with one JSON object per row and the <code>.jsonl</code> extension covered by Rust and C# tests.</p>
+      <p class="h-meta">Windows · JSON Lines export · PR #5065 · merged Dec 16, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5054" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Stopped macOS refresh from throwing away a large table's row total. Estimates now survive refreshes and get re-read, exact totals are retired when filters change, and stale counts are handled consistently across DuckDB, MongoDB, and DynamoDB.</p>
+      <p class="h-meta">macOS · pagination · PR #5054 · merged Dec 16, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5050" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added a core <code>ServerSettingsDialect</code> for server variables and status counters across PostgreSQL, MySQL, MariaDB, and SQL Server, surfaced through a read-only, filterable Windows dialog with per-section refresh and error handling.</p>
+      <p class="h-meta">Windows · server settings · PR #5050 · merged Dec 16, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5048" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Stopped result spills from blocking reads waiting on the result store lock. A waiting read now aborts an in-flight spill, partial files are removed on abort or write failure, and off-screen memory-budget reads no longer wait behind disk writes.</p>
+      <p class="h-meta">core · result storage · PR #5048 · merged Dec 16, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5046" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Added a Windows server-process manager for PostgreSQL, MySQL, MariaDB, and SQL Server, with live session lists, query cancellation, and guarded session termination. It re-checks session identity before acting and also fixes the macOS PostgreSQL dashboard's handling of hidden sessions.</p>
+      <p class="h-meta">Windows · server processes · PR #5046 · merged Dec 15, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5035" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Brought per-engine maintenance to the Windows app through the shared Rust core: VACUUM, ANALYZE, REINDEX and CLUSTER on PostgreSQL; OPTIMIZE, ANALYZE, CHECK and REPAIR TABLE on MySQL and MariaDB; and VACUUM, ANALYZE, REINDEX and integrity checks on SQLite. Each dialect declares what it supports, the planner refuses invalid operations and options before anything runs, and statements execute one at a time outside a transaction so VACUUM and CLUSTER never land inside one.</p>
+      <p class="h-meta">Windows · shared Rust core · PR #5035 · merged Dec 15, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5034" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Made the SQLite driver's integration tests build and run on Windows: Unix-only file-mode and FIFO cases are gated, URI-character file names are tested everywhere, and Windows access-denied or sharing-violation renames report busy only when the target is genuinely locked. Core CI now runs the suite on Windows x64/ARM64 and macOS.</p>
+      <p class="h-meta">core sqlite driver · PR #5034 · merged Dec 15, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5036" target="_blank" rel="noopener">
+      <p class="h-rowtitle">TablePro</p>
+      <p>Corrected the contributor guides that still claimed <code>windows/</code> had no <code>changelog.d/</code> directory, pointing them at the app's own changelog fragments.</p>
+      <p class="h-meta">docs · PR #5036 · merged Dec 15, 2026</p>
+    </a>
+  </div>
+</section>
+
+<section class="h-sec">
+  <h2>Other projects</h2>
+  <div class="h-list">
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2515" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Defaulted plain <code>openai</code> Chat Completions to <code>gpt-6-luna</code> when no model is set and the request targets OpenAI's public API, while custom gateways keep the <code>gpt-4o</code> fallback. Sets <code>reasoning_effort</code> to <code>none</code> and <code>max_completion_tokens</code> by default for that model, adds a link-safe HTTP transport workaround for Norma's thinking-mode behavior, and adds an explicit <code>__unset__</code> sentinel to the LLM profile form.</p>
+      <p class="h-meta">agent · model defaults · PR #2515 · merged Dec 29, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2513" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>LLM pool profiles that answer HTTP 200 with a provider refusal stop reason now fail over to the next profile in the chain instead of returning the refusal as the final answer. Drains the refused turn so usage is still recorded, keeps refusals health-neutral for the circuit breaker, and moves the classifier into <code>llmpolicy.IsRefusalStop</code>.</p>
+      <p class="h-meta">llmpool · failover · PR #2513 · merged Dec 29, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2512" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Added a copyable, vendor-neutral OpenAI-compatible gateway example to the README with a reserved <code>.example</code> base URL, catalog-based model selection, and shell-safe placeholders.</p>
+      <p class="h-meta">docs · PR #2512 · merged Dec 29, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2506" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Added a complete German UI locale: 3,091 entries translated from the English keys using the German docs' terminology, registered in the i18n index with <code>de-DE</code> formatting, plus detection, fallback, persistence, and storage-blocked tests.</p>
+      <p class="h-meta">i18n · PR #2506 · merged Dec 28, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2476" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Synced rootless Podman verification caveats across <code>INSTALL.md</code>, <code>docs/SANDBOX.md</code>, translated install guides, and the install/update scripts, adding workspace ownership to the list of unverified areas and pointing at the follow-up tracker.</p>
+      <p class="h-meta">docs · Podman · PR #2476 · merged Dec 28, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2475" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Added German translations of README, INSTALL, and SECURITY, added German to the language selectors, corrected the manual Docker Compose example to include <code>ARTEX_RUNNER_TOKEN</code>, and aligned the rootless Podman caveat with the English docs.</p>
+      <p class="h-meta">docs · i18n · PR #2475 · merged Dec 28, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/225" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Corrected stale SQLite references left over from the PostgreSQL migration in command comments and the changelog, documented that the untrusted-output boundary is now on by default with <code>ARTEX_UNTRUSTED_BOUNDARY</code>, and replaced version-pinned examples with placeholders.</p>
+      <p class="h-meta">docs · PR #225 · merged Nov 14, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2605" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Names the actual node kind in worker trace lookup errors instead of returning a generic not-found error, with role-aware tool hints for worker, planner, and main-agent toolsets.</p>
+      <p class="h-meta">agent · PR #2605 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2604" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Removes unavailable planner-only tool names from worker-facing prompts and tool descriptions, pointing workers at <code>list_findings</code>, <code>task_brief</code>, and <code>node_detail</code>.</p>
+      <p class="h-meta">agent · PR #2604 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2514" target="_blank" rel="noopener">
+      <p class="h-rowtitle">ARTEX</p>
+      <p>Adds the backend for an opt-in <code>reference_hosts</code> egress allowlist: validated and canonicalized exact hostnames stored in their own settings key, allowing reference look-ups without treating those hosts as targets.</p>
+      <p class="h-meta">sandbox · PR #2514 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/yushui2022/Moltskin-Browser/pull/218" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Moltskin</p>
+      <p>Added offline, host-independent tests for the Windows-only branches of <code>moltskin-browser install-skills</code>: <code>.cmd</code> CLI wrappers with CRLF line endings and quoted interpreter paths, skill directory copying without symlink privileges, and HKCU user PATH registration, with mocked <code>winreg</code> and no registry or network side effects.</p>
+      <p class="h-meta">windows · installer tests · PR #218 · merged Dec 29, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/LibrePhotos/librephotos/pull/3576" target="_blank" rel="noopener">
+      <p class="h-rowtitle">LibrePhotos</p>
+      <p>Normalized person names case-insensitively on the backend: added NFC-cleaned comparison helpers, a migration, and matching logic so "Alice" and "alice" resolve to the same person.</p>
+      <p class="h-meta">open · django backend</p>
+    </a>
+    <a class="h-row" href="https://github.com/LibrePhotos/librephotos/pull/2558" target="_blank" rel="noopener">
+      <p class="h-rowtitle">LibrePhotos</p>
+      <p>Added a "Without Location" view for every photo missing GPS data, with tests across the Django API, the shared API client, and the React frontend.</p>
+      <p class="h-meta">8.1k★ self-hosted photo manager</p>
+    </a>
+    <a class="h-row" href="https://github.com/LibrePhotos/librephotos/pull/2659" target="_blank" rel="noopener">
+      <p class="h-rowtitle">LibrePhotos</p>
+      <p>A follow-up the maintainer asked me to take: server-side "select all", so bulk actions cover every matching photo, not just the loaded page.</p>
+      <p class="h-meta">second PR to LibrePhotos</p>
+    </a>
+    <a class="h-row" href="https://github.com/stephenberry/glaze/pull/2998" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Glaze</p>
+      <p>Made <code>operator[]</code> on a generic JSON value accept an integer variable, not only a literal, with tests for the lvalue and rvalue forms.</p>
+      <p class="h-meta">3.1k★ C++ JSON &amp; reflection library</p>
+    </a>
+    <a class="h-row" href="https://github.com/Flexget/Flexget/pull/5260" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Flexget</p>
+      <p>Paginated Trakt user-data requests so lookups return more than the first 100 items, with a defensive loop guard and a courtesy rate limit added in review.</p>
+      <p class="h-meta">2.0k★ media automation tool</p>
+    </a>
+    <a class="h-row" href="https://github.com/boringcollege/postgres-by-example/pull/1" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Postgres by Example</p>
+      <p>Fixed broken relative navigation links between the book's Markdown chapters so the next-chapter links point at the right pages.</p>
+      <p class="h-meta">docs · PR #1 · merged Jun 22, 2026</p>
+    </a>
+    <a class="h-row" href="https://github.com/boringcollege/postgres-by-example/pull/2" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Postgres by Example</p>
+      <p>Proposes adding a link to the interactive web reader at psql.zerodaily.in in the README before the table of contents.</p>
+      <p class="h-meta">docs · PR #2 · open</p>
+    </a>
+    <a class="h-row" href="https://github.com/fastapi-users/fastapi-users-db-sqlalchemy/pull/29" target="_blank" rel="noopener">
+      <p class="h-rowtitle">fastapi-users</p>
+      <p>Changes <code>access_token</code> and <code>refresh_token</code> columns from <code>String(1024)</code> to <code>Text</code> so long RS256 OAuth2 tokens don't overflow PostgreSQL's column limit.</p>
+      <p class="h-meta">PR #29 · open</p>
+    </a>
+  </div>
+</section>
+
+<p class="h-all"><a class="h-btn" href="../oss/">Back to compact view <svg><use href="#i-arrow"/></svg></a></p>
+</section>
+
+<footer class="h-foot">
+  <span>© 2026 Nirbhay Katiyar · Noida</span>
+  <a href="../index.html">Home</a>
+</footer>
+</div>
+
+<script src="../assets/site.js?v=932088d8"></script>
+<script src="../assets/cmdk.js?v=36b34778"></script>
+<script src="../assets/vendor/anime.umd.min.js?v=4.5.0"></script>
+<script src="../assets/motion.js?v=2bb5e4ac"></script>
+<script src="../assets/sign.js?v=7cfb8dbc"></script>
+<script src="../assets/pet.js?v=a736d54f"></script>
+</body>
+</html>
