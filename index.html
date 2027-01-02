@@ -83,7 +83,7 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
     <li>Building <a href="https://spell.nirbhay.me" target="_blank" rel="noopener"><b>spell.nirbhay.me</b></a>, an offline-first command companion for terminal tools: <b>12,134</b> grounded spellbook entries, validated cast plans, and shell completion.</li>
     <li><b>Backend &amp; operations engineer at Plany</b> through November 2026. Moved the platform to AWS with zero downtime and cut cloud costs by <b>37%</b>.</li>
     <li>Reported a <b>critical 9.8 RCE</b> in a <b>CNCF project</b>, with valid security disclosures at <b>Spotify</b>, <b>IBM</b>, <b>Lightspark</b>, and <b>1win</b>.</li>
-    <li>Merged PRs in <b>TablePro</b>, <b>Meshery</b>, <b>MeshKit</b>, <b>MeshSync</b>, <b>ARTEX</b>, <b>Moltskin</b>, <b>LibrePhotos</b>, <b>Glaze</b>, and <b>Flexget</b>.</li>
+    <li><b>100 merged PRs</b> across <b>TablePro</b>, the <b>Meshery ecosystem</b>, <b>ARTEX</b>, <b>Moltskin</b>, <b>LibrePhotos</b>, <b>Glaze</b>, and <b>Flexget</b>.</li>
   </ul>
   <div class="h-cta">
     <a class="h-btn solid" href="mailto:nirbhay.bin@gmail.com"><svg><use href="#i-mail"/></svg>Send an email</a>
@@ -218,45 +218,40 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
 <section id="contributions" class="h-sec">
   <h2>Open source</h2>
   <div class="h-list">
-    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5573" target="_blank" rel="noopener">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5933" target="_blank" rel="noopener">
       <p class="h-rowtitle">TablePro</p>
-      <p>Added core schema diff and sync planning: <code>diff_schemas</code> pairs and compares tables, and <code>plan_schema_sync</code> orders DDL steps while refusing tables a dialect cannot safely change. Tested against SQLite, DuckDB, PostgreSQL, MySQL, MariaDB, and SQL Server.</p>
-      <p class="h-meta">core · schema diff &amp; sync · PR #5573 · merged Dec 26, 2026</p>
+      <p>Added a foreign-key picker on Windows: a single-column foreign key cell opens the first 50 rows of the referenced table, searchable by name or key, with Display, Set NULL, and Edit as text.</p>
+      <p class="h-meta">windows · foreign keys · PR #5933 · merged Jan 2, 2027</p>
     </a>
-    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5808" target="_blank" rel="noopener">
+    <a class="h-row" href="https://github.com/TableProApp/TablePro/pull/5916" target="_blank" rel="noopener">
       <p class="h-rowtitle">TablePro</p>
-      <p>Added core schema loading and comparison: <code>load_schema</code> reads two schemas' tables in name order, and <code>compare_schemas</code> returns the diff and sync plan as a read-only operation between compatible engines.</p>
-      <p class="h-meta">core · schema compare · PR #5808 · merged Dec 30, 2026</p>
+      <p>Added a Compare schemas page on Windows that lists differing tables between two connections and opens the generated sync script in a query tab without running it.</p>
+      <p class="h-meta">windows · schema compare · PR #5916 · merged Jan 2, 2027</p>
+    </a>
+    <a class="h-row" href="https://github.com/meshery/meshery/pull/27772" target="_blank" rel="noopener">
+      <p class="h-rowtitle">Meshery</p>
+      <p>Prevented duplicate active resource mappings with migration-time deduplication, partial unique indexes, and conflict-safe inserts and restores on SQLite and PostgreSQL.</p>
+      <p class="h-meta">server environments · PR #27772 · merged Dec 31, 2026</p>
     </a>
     <a class="h-row" href="https://github.com/meshery/meshkit/pull/1405" target="_blank" rel="noopener">
       <p class="h-rowtitle">MeshKit</p>
-      <p>Hardened controller status reporting for Meshery Operator and MeshSync with mutex-protected reads and writes, nil-safe Kubernetes discovery, explicit pod/deployment/API error states, and race-detector tests.</p>
+      <p>Hardened controller status reporting for Meshery Operator and MeshSync with mutex-protected reads and writes, nil-safe Kubernetes discovery, explicit error states, and race-detector tests.</p>
       <p class="h-meta">meshkit controllers · PR #1405 · merged Dec 28, 2026</p>
     </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/24769" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery</p>
-      <p>Made <code>mesheryctl perf apply</code> and <code>perf result</code> match performance profile names exactly and case-insensitively, paging through results so a substring match can't run or fetch the wrong profile. Added regression tests.</p>
-      <p class="h-meta">mesheryctl perf · PR #24769 · merged Dec 1, 2026</p>
-    </a>
-    <a class="h-row" href="https://github.com/meshery/meshery/pull/25570" target="_blank" rel="noopener">
-      <p class="h-rowtitle">Meshery</p>
-      <p>Normalized cluster IDs across the GraphQL addon and control-plane paths: blank or duplicate IDs are trimmed and deduped, empty requests skip the database, and unmatched control planes return <code>members: []</code> instead of <code>null</code>. Covered by resolver, model, and DataLoader tests.</p>
-      <p class="h-meta">server GraphQL · PR #25570 · open</p>
-    </a>
-    <a class="h-row" href="https://github.com/LibrePhotos/librephotos/pull/2558" target="_blank" rel="noopener">
-      <p class="h-rowtitle">LibrePhotos</p>
-      <p>Added a "Without Location" view for every photo missing GPS data, with tests across the Django API, the shared API client, and the React frontend.</p>
-      <p class="h-meta">8.1k★ self-hosted photo manager</p>
-    </a>
-    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2515" target="_blank" rel="noopener">
+    <a class="h-row" href="https://github.com/BaaRai/ARTEX/pull/2656" target="_blank" rel="noopener">
       <p class="h-rowtitle">ARTEX</p>
-      <p>Defaulted plain <code>openai</code> Chat Completions to <code>gpt-6-luna</code> with appropriate reasoning and token defaults, while keeping custom gateways on the old fallback and adding a profile-form sentinel for unset values.</p>
-      <p class="h-meta">agent · model defaults · PR #2515 · merged Dec 29, 2026</p>
+      <p>Separated sandbox diagnostics into local DNS, proxied HTTP(S), and origin certificate validation, with guidance on capture-mode TLS limits and proxy use.</p>
+      <p class="h-meta">agent · sandbox diagnostics · PR #2656 · merged Dec 30, 2026</p>
     </a>
-    <a class="h-row" href="https://github.com/yushui2022/Moltskin-Browser/pull/218" target="_blank" rel="noopener">
+    <a class="h-row" href="https://github.com/yushui2022/Moltskin-Browser/pull/443" target="_blank" rel="noopener">
       <p class="h-rowtitle">Moltskin</p>
-      <p>Added offline Windows tests for <code>.cmd</code> CLI wrappers, skill installation without symlink privileges, and HKCU user PATH setup in <code>install-skills</code>.</p>
-      <p class="h-meta">windows · installer tests · PR #218 · merged Dec 29, 2026</p>
+      <p>Aligned launch parameters across Python, standalone, and the Node.js SDK: generalized kernel UA sync, derived iOS reduced-UA tokens, and matched WebGL and window-size clamping.</p>
+      <p class="h-meta">launcher · PR #443 · merged Jan 2, 2027</p>
+    </a>
+    <a class="h-row" href="https://github.com/LibrePhotos/librephotos/pull/3576" target="_blank" rel="noopener">
+      <p class="h-rowtitle">LibrePhotos</p>
+      <p>Normalized person names case-insensitively on the backend with NFC cleaning, a migration, and matching helpers so names resolve to the same person.</p>
+      <p class="h-meta">django backend · PR #3576 · merged Dec 31, 2026</p>
     </a>
   </div>
   <p class="h-all"><a class="h-btn" href="oss/">All contributions <svg><use href="#i-arrow"/></svg></a></p>
